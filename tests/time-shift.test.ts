@@ -55,22 +55,13 @@ const submitShift = (values: Record<string, string | number>) => () => ({
 });
 
 describe("time shift form", () => {
-	it("recreates the original modal layout with extended declarative fields", () => {
+	it("provides offset, direction and conditional range with the supported schema", () => {
 		const form = createTimeShiftForm({ selectedCount: 2, totalLines: 8 });
 		expect(parseFormSchema(form).ok).toBe(true);
 		expect(form.size).toBe("small");
 		expect(form.fields[0]).toMatchObject({
 			kind: "number",
-			control: "stepper",
 			step: 50,
-			decrementIcon: {
-				source: "@fluentui/react-icons",
-				name: "ArrowLeftRegular",
-			},
-			incrementIcon: {
-				source: "@fluentui/react-icons",
-				name: "ArrowRightRegular",
-			},
 		});
 		expect(form.fields[1]).toMatchObject({
 			kind: "radio",
@@ -82,7 +73,6 @@ describe("time shift form", () => {
 		});
 		expect(form.fields[3]).toMatchObject({
 			kind: "group",
-			direction: "row",
 			visibleWhen: { field: "scope", equals: "custom" },
 		});
 		const withoutSelection = createTimeShiftForm({

@@ -38,15 +38,6 @@ export const createTimeShiftForm = ({
 				min: 0,
 				step: 50,
 				required: true,
-				control: "stepper",
-				decrementIcon: {
-					source: "@fluentui/react-icons",
-					name: "ArrowLeftRegular",
-				},
-				incrementIcon: {
-					source: "@fluentui/react-icons",
-					name: "ArrowRightRegular",
-				},
 			},
 			{
 				kind: "radio",
@@ -102,10 +93,6 @@ export const createTimeShiftForm = ({
 			{
 				kind: "group",
 				id: "customRange",
-				direction: "row",
-				align: "center",
-				gap: "small",
-				indent: true,
 				visibleWhen: { field: "scope", equals: "custom" },
 				fields: [
 					{
@@ -117,8 +104,6 @@ export const createTimeShiftForm = ({
 						kind: "number",
 						key: "startLine",
 						label: { default: "Start line", "zh-CN": "起始行" },
-						labelPlacement: "hidden",
-						width: "compact",
 						controlSize: "small",
 						default: 1,
 						min: 1,
@@ -133,8 +118,6 @@ export const createTimeShiftForm = ({
 						kind: "number",
 						key: "endLine",
 						label: { default: "End line", "zh-CN": "结束行" },
-						labelPlacement: "hidden",
-						width: "compact",
 						controlSize: "small",
 						default: lastLine,
 						min: 1,
