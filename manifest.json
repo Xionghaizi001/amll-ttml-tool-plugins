@@ -1,0 +1,11 @@
+{
+  "id": "builtin.time-shift",
+  "name": "Time Shift",
+  "version": "1.1.0",
+  "apiVersion": 0,
+  "kind": "function",
+  "runtime": "trusted-js",
+  "entry": "index.js",
+  "capabilities": [],
+  "description": "Shift lyric line and word timing by a fixed offset"
+}
