@@ -1,0 +1,12 @@
+{
+  "id": "builtin.plain-text-import",
+  "name": "Plain Text Import",
+  "version": "1.0.0",
+  "apiVersion": 0,
+  "kind": "function",
+  "runtime": "trusted-js",
+  "entry": "index.js",
+  "capabilities": [],
+  "description": "Import lyrics, translations and romanization from pasted plain text",
+  "contributes": { "strings": ["strings/strings.json"] }
+}
