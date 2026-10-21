@@ -38,19 +38,6 @@
 		"sk-SK": "Importovať",
 		"zh-CN": "导入歌词"
 	},
-	"form.cancel": {
-		"default": "Cancel",
-		"cs-CZ": "Zrušit",
-		"da-DK": "Annuller",
-		"es-ES": "Cancelar",
-		"fr-FR": "Annuler",
-		"id-ID": "Batal",
-		"pl-PL": "Anuluj",
-		"pt-BR": "Cancelar",
-		"ru-RU": "Отмена",
-		"sk-SK": "Zrušiť",
-		"zh-CN": "取消"
-	},
 	"mode.caption": {
 		"default": "Text content",
 		"cs-CZ": "Obsah textu",
