@@ -1,0 +1,194 @@
+import { parseFormSchema, type PluginDocumentV0 } from "@amll-ttml-tool/plugin-api";
+import { MockTrustedJsHost } from "@amll-ttml-tool/plugin-sdk-js/testing";
+import { describe, expect, it } from "vitest";
+import { buildTimeShiftOps, createTimeShiftForm, TIME_SHIFT_COMMAND_ID, TIME_SHIFT_PLUGIN_ID } from "../src/index";
+import { activate } from "../src/plugin";
+const projectedFixture = (): PluginDocumentV0 => ({
+	revision: 0,
+	lines: [
+		{
+			id: "line-1",
+			startTime: 100,
+			endTime: 500,
+			translation: "",
+			romanization: "",
+			isBackground: false,
+			isDuet: false,
+			ignoreSync: false,
+			words: [
+				{
+					id: "word-1",
+					text: "one",
+					startTime: 100,
+					endTime: 500,
+					emptyBeat: 0,
+					romanText: "",
+					ruby: [{ text: "o", startTime: 100, endTime: 300 }],
+				},
+			],
+		},
+		{
+			id: "line-2",
+			startTime: 1000,
+			endTime: 1500,
+			translation: "",
+			romanization: "",
+			isBackground: false,
+			isDuet: false,
+			ignoreSync: false,
+			words: [],
+		},
+	],
+	metadata: [],
+});
+
+const submitShift = (values: Record<string, string | number>) => () => ({
+	submitted: true as const,
+	values: {
+		amount: 50,
+		direction: "delay",
+		scope: "selected",
+		startLine: 1,
+		endLine: 1,
+		...values,
+	},
+});
+
+describe("time shift form", () => {
+	it("provides offset, direction and conditional range with the supported schema", () => {
+		const form = createTimeShiftForm({ selectedCount: 2, totalLines: 8 });
+		expect(parseFormSchema(form).ok).toBe(true);
+		expect(form.size).toBe("small");
+		expect(form.fields[0]).toMatchObject({
+			kind: "number",
+			step: 50,
+		});
+		expect(form.fields[1]).toMatchObject({
+			kind: "radio",
+			orientation: "horizontal",
+		});
+		expect(form.fields[2]).toMatchObject({
+			kind: "radio",
+			default: "selected",
+		});
+		expect(form.fields[3]).toMatchObject({
+			kind: "group",
+			visibleWhen: { field: "scope", equals: "custom" },
+		});
+		const withoutSelection = createTimeShiftForm({
+			selectedCount: 0,
+			totalLines: 8,
+		});
+		expect(withoutSelection.fields[2]).toMatchObject({
+			kind: "radio",
+			default: "all",
+			options: expect.arrayContaining([
+				expect.objectContaining({ value: "selected", disabled: true }),
+			]),
+		});
+	});
+});
+
+describe("time shift algorithm (SDK ops)", () => {
+	it("shifts line, word and ruby timing of the targeted lines only", () => {
+		const { ops, lineIds } = buildTimeShiftOps(projectedFixture(), {
+			offsetMs: 200,
+			lineIds: ["line-1"],
+		});
+		expect(lineIds).toEqual(["line-1"]);
+		expect(ops).toEqual([
+			{
+				op: "updateLine",
+				lineId: "line-1",
+				patch: { startTime: 300, endTime: 700 },
+			},
+			{
+				op: "updateWord",
+				wordId: "word-1",
+				patch: {
+					startTime: 300,
+					endTime: 700,
+					ruby: [{ text: "o", startTime: 300, endTime: 500 }],
+				},
+			},
+		]);
+	});
+
+	it("clamps advanced timing to zero and rejects non-integer offsets", () => {
+		const { ops } = buildTimeShiftOps(projectedFixture(), { offsetMs: -200 });
+		expect(ops[0]).toMatchObject({ patch: { startTime: 0, endTime: 300 } });
+		expect(ops[2]).toMatchObject({
+			lineId: "line-2",
+			patch: { startTime: 800, endTime: 1300 },
+		});
+		expect(buildTimeShiftOps(projectedFixture(), { offsetMs: 0 }).ops).toEqual(
+			[],
+		);
+		expect(() =>
+			buildTimeShiftOps(projectedFixture(), { offsetMs: 1.5 }),
+		).toThrow(RangeError);
+	});
+});
+
+describe("time shift plugin on the mock trusted host (Node)", () => {
+	it("runs menu -> command -> form -> one transaction -> notification -> undo", async () => {
+		const host = new MockTrustedJsHost({
+			pluginId: TIME_SHIFT_PLUGIN_ID,
+			document: projectedFixture(),
+			selection: { lineIds: ["line-1"], wordIds: [] },
+			onShowForm: submitShift({}),
+		});
+		const abort = new AbortController();
+		await activate({
+			pluginId: TIME_SHIFT_PLUGIN_ID,
+			host,
+			signal: abort.signal,
+		});
+
+		expect(host.getMenus("menu.edit")[0]?.command).toBe(TIME_SHIFT_COMMAND_ID);
+		await host.executeCommand(TIME_SHIFT_COMMAND_ID);
+
+		expect(host.shownForms[0]).toMatchObject({ size: "small" });
+		expect(host.shownForms[0].fields[2]).toMatchObject({ default: "selected" });
+		expect(host.edits).toEqual([
+			{ label: "Shift lyric timing", appliedOps: 2, revision: 1 },
+		]);
+		const shifted = host.document.readSnapshot();
+		expect(shifted.lines[0]).toMatchObject({ startTime: 150, endTime: 550 });
+		expect(shifted.lines[0].words[0].ruby?.[0].startTime).toBe(150);
+		expect(shifted.lines[1].startTime).toBe(1000);
+		expect(host.notifications).toEqual([
+			expect.objectContaining({
+				level: "success",
+				detail: "1 line(s) updated",
+			}),
+		]);
+
+		expect(host.undo()).toBe(true);
+		expect(host.document.readSnapshot().lines).toEqual(
+			projectedFixture().lines,
+		);
+		expect(host.canUndo()).toBe(false);
+
+		host.dispose();
+		expect(host.getCommandIds()).toEqual([]);
+		expect(host.getMenus()).toEqual([]);
+	});
+
+	it("does nothing when the form is cancelled or the offset is zero", async () => {
+		const host = new MockTrustedJsHost({
+			pluginId: TIME_SHIFT_PLUGIN_ID,
+			document: projectedFixture(),
+			onShowForm: submitShift({ amount: 0, scope: "all" }),
+		});
+		await activate({
+			pluginId: TIME_SHIFT_PLUGIN_ID,
+			host,
+			signal: new AbortController().signal,
+		});
+		await host.executeCommand(TIME_SHIFT_COMMAND_ID);
+		expect(host.edits).toEqual([]);
+		expect(host.notifications).toEqual([]);
+	});
+});
+
