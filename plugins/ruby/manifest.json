@@ -1,0 +1,16 @@
+{
+  "id": "builtin.ruby",
+  "name": "Ruby Editor",
+  "version": "1.0.0",
+  "apiVersion": 0,
+  "kind": "function",
+  "runtime": "trusted-js",
+  "entry": "index.js",
+  "capabilities": [],
+  "description": "Inline Ruby editing, generation and segmentation",
+  "contributes": {
+    "strings": [
+      "strings/strings.json"
+    ]
+  }
+}
