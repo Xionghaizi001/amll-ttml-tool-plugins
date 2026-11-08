@@ -51,7 +51,7 @@ packages:
         optional: true
 
   '@amll-ttml-tool/plugin-sdk-js@file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz':
-    resolution: {integrity: sha512-7N5gjzD6e1W7Zmi8hWbOFQfmGypOGKPtJuuAQNqbYwyhoc707bN9XjY36j0d+7ZyHD1T470CI0XglyabbnQOxA==, tarball: file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz}
+    resolution: {integrity: sha512-N72A29LCkNWkPg92pM/p9Okz0oE1MmXMgR0ozg6oiQxUWYxSD9tQNSjnKt3Wi15vbHLN/WUCbKKhADI9O1sM4A==, tarball: file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz}
     version: 0.1.0
     peerDependencies:
       '@amll-ttml-tool/plugin-api': ^0.1.0

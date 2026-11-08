@@ -1,0 +1,72 @@
+# Plugins
+
+AMLL TTML Tool 插件源码总仓库。每个 `plugins/<名称>/` 都是独立的 pnpm 项目，保留自己的依赖、锁文件、版本、测试和安装包；修改一个插件不要求发布其他插件。
+
+## 插件目录
+
+| 目录 | 用途 |
+| --- | --- |
+| [formats](plugins/formats) | 歌词格式支持 |
+| [hot-reload-demo](plugins/hot-reload-demo) | 热重载示例 |
+| [metadata](plugins/metadata) | 元数据工具 |
+| [metronome](plugins/metronome) | 节拍器 |
+| [multi-file-demo](plugins/multi-file-demo) | 多文件插件示例 |
+| [outline](plugins/outline) | 歌词大纲 |
+| [plain-text-import](plugins/plain-text-import) | 纯文本导入 |
+| [ruby](plugins/ruby) | 注音工具 |
+| [segmentation](plugins/segmentation) | 分词工具 |
+| [sync-line-timestamps](plugins/sync-line-timestamps) | 行时间戳同步 |
+| [time-shift](plugins/time-shift) | 时间平移 |
+| [word-tools](plugins/word-tools) | 词级工具 |
+
+toolkit 和 KRL 不包含在本仓库。插件通过各自 `vendor/` 中固定版本的工具包、API 和 SDK 构建，不依赖宿主或相邻仓库源码。商店服务独立部署，不包含在本仓库。
+
+## 单独开发
+
+使用 Node.js 24 和 pnpm 10.28.2，与 CI 保持一致。例如从仓库根目录运行：
+
+```powershell
+cd plugins/time-shift
+pnpm install --frozen-lockfile
+pnpm test
+pnpm run pack
+```
+
+也可以留在根目录使用 `pnpm --dir plugins/time-shift run pack`。无需根目录安装，也不使用 pnpm workspace。两个示例插件还支持 `pnpm dev`。
+
+`dist/module/` 用于宿主开发加载；`dist/plugins/store/<sha256>.zip` 是安装包，`dist/plugins/catalog.json` 是对应目录信息。`node_modules/`、`dist/` 和本地日志不提交。
+
+目前 segmentation 没有自动测试套件，CI 对它执行安装、构建和打包校验；其余插件执行各自的 `pnpm test`。
+
+## 单独发布
+
+1. 只修改目标插件。更新其 `package.json` 版本，以及 `manifest.json` 或 `src/plugin.ts` 中 `definePlugin()` 的版本，两者必须一致。
+2. 安装、测试、打包后提交代码。新增或调整依赖时一并提交该插件的 `pnpm-lock.yaml`。
+3. 推送分支，再推送带插件名称的标签，例如：
+
+```powershell
+git push origin main
+git tag time-shift/v1.1.2
+git push origin time-shift/v1.1.2
+```
+
+版本号只是示例，必须与当前目标插件一致。Git 标签仍指向整个仓库的提交，发布工作流只构建标签指定的插件。
+
+GitHub Actions 会运行该插件的测试、构建两次检查产物可复现性、核对版本和 SHA-256，然后创建同名 Release，附上该插件的 ZIP 和 catalog。它不会升级其他插件，也不会部署或覆盖远程商店。Release 默认不标记为整个仓库的 Latest，请按插件标签查找版本。
+
+普通 push / pull request 只检查改动目录对应的插件；修改共享文件时检查全部插件。Actions 的手动运行支持输入一个插件目录名，留空检查全部；手动运行只生成构建产物，不发布 Release。根目录选择逻辑可用 `node --test scripts/select-plugins.test.mjs` 检查。
+
+上传到现有远程商店时使用对应 ZIP。catalog 中的 `entry` 是静态商店相对路径，不是 GitHub Release 下载 URL；不要直接把 Release 附件地址当作可订阅的静态商店地址。
+
+## Git 历史与首次上传
+
+原来已有 Git 仓库的九个插件保留了原始提交历史，通过合并提交引入对应子目录。三个原本没有 Git 仓库的插件从本次迁移开始记录历史。迁移未修改插件 ID 或原始提交的署名。
+
+在 GitHub 创建一个空的 `plugins` 仓库后配置远程并推送：
+
+```powershell
+git remote add origin https://github.com/<你的账号>/plugins.git
+git push -u origin main
+```
+
+工作流统一放在根目录 `.github/workflows/`。原插件的 Pages 工作流已移除，因为商店使用已有远程服务。

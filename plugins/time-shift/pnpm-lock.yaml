@@ -27,7 +27,7 @@ importers:
 packages:
 
   '@amll-ttml-tool/plugin-api@file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz':
-    resolution: {integrity: sha512-+1+1ACFDM+cfNDNG8fUKO2hY3wdVrmkDSs/8N1Kv+nBx70nd171Ro/u7UqjJx7rBJEOEpRdBZ1vzuEuDt5B5nA==, tarball: file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz}
+    resolution: {integrity: sha512-li1yoN1x9ydCmjWkGuyDmzeHAeNyRjJcDhoy3epNWPAta41FsIRhBKjQVUUwqgbi943+tQKDqmoQDG4UHmQ7og==, tarball: file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz}
     version: 0.1.0
     peerDependencies:
       vitest: ^4.0.0
@@ -36,7 +36,7 @@ packages:
         optional: true
 
   '@amll-ttml-tool/plugin-sdk-js@file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz':
-    resolution: {integrity: sha512-AHeRjouQGQ6YALt8JioG6Pn909owGvAxSZ/RBOsspo8KwESAyqFapBIeEoDdS34N7FnZb9RkNV3C//4q0mXVgg==, tarball: file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz}
+    resolution: {integrity: sha512-N72A29LCkNWkPg92pM/p9Okz0oE1MmXMgR0ozg6oiQxUWYxSD9tQNSjnKt3Wi15vbHLN/WUCbKKhADI9O1sM4A==, tarball: file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz}
     version: 0.1.0
     peerDependencies:
       '@amll-ttml-tool/plugin-api': ^0.1.0
@@ -472,6 +472,11 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
+    engines: {node: '>=10'}
+    hasBin: true
+
   siginfo@2.0.0:
     resolution: {integrity: sha512-ybx0WO1/8bSBLEWXZvEd7gMW3Sn3JFlW3TvX1nREbDLRNQNaeNN8WK0meBwPdAaOI7TtRRRJn/Es1zhrrCHu7g==}
 
@@ -597,6 +602,8 @@ packages:
 snapshots:
 
   '@amll-ttml-tool/plugin-api@file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.11(vite@8.3.0))':
+    dependencies:
+      semver: 7.8.6
     optionalDependencies:
       vitest: 4.1.11(vite@8.3.0)
 
@@ -912,6 +919,8 @@ snapshots:
       '@rolldown/binding-openharmony-arm64': 1.2.9
       '@rolldown/binding-win32-arm64-msvc': 1.2.9
       '@rolldown/binding-win32-x64-msvc': 1.2.9
+
+  semver@7.8.6: {}
 
   siginfo@2.0.0: {}
 

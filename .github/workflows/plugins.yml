@@ -1,0 +1,101 @@
+name: Plugins
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: 'Plugin directory name; leave empty to build all (no release)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    outputs:
+      plugins: ${{ steps.select.outputs.plugins }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node --test scripts/select-plugins.test.mjs
+      - id: select
+        run: node scripts/select-plugins.mjs
+
+  build:
+    needs: select
+    if: needs.select.outputs.plugins != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: ${{ fromJSON(needs.select.outputs.plugins) }}
+    defaults:
+      run:
+        working-directory: plugins/${{ matrix.plugin }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.2
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: pnpm install --frozen-lockfile
+      - name: Run available plugin tests
+        run: |
+          if [ -d tests ]; then pnpm test; else echo 'No plugin test suite; validating build and package below.'; fi
+      - run: pnpm run pack
+      - name: Verify artifact version and reproducibility
+        env:
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+          PLUGIN: ${{ matrix.plugin }}
+        run: |
+          cp dist/plugins/catalog.json /tmp/catalog-first.json
+          pnpm run pack
+          cmp /tmp/catalog-first.json dist/plugins/catalog.json
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { createHash } from 'node:crypto';
+          import { readFileSync } from 'node:fs';
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+          const catalog = JSON.parse(readFileSync('dist/plugins/catalog.json', 'utf8'));
+          assert.equal(catalog.plugins.length, 1);
+          const entry = catalog.plugins[0];
+          assert.equal(entry.version, pkg.version);
+          assert.match(entry.entry, /^plugins\/store\/[a-f0-9]{64}\.zip$/);
+          assert.equal(createHash('sha256').update(readFileSync(`dist/${entry.entry}`)).digest('hex'), entry.sha256);
+          if (process.env.RELEASE_TAG) assert.equal(process.env.RELEASE_TAG, `${process.env.PLUGIN}/v${entry.version}`);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.plugin }}
+          path: plugins/${{ matrix.plugin }}/dist/plugins/
+          if-no-files-found: error
+
+  release:
+    needs: [select, build]
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ fromJSON(needs.select.outputs.plugins)[0] }}
+          path: artifact
+      - name: Publish this plugin only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$RELEASE_TAG" artifact/catalog.json artifact/store/*.zip \
+            --verify-tag --title "$RELEASE_TAG" --notes "Plugin package for $RELEASE_TAG." --latest=false
