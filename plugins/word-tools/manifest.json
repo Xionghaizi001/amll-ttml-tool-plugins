@@ -1,0 +1,16 @@
+{
+  "id": "builtin.word-tools",
+  "name": "Word Tools",
+  "version": "1.0.0",
+  "apiVersion": 0,
+  "kind": "function",
+  "runtime": "trusted-js",
+  "entry": "index.js",
+  "capabilities": [],
+  "description": "Per-word romanization, word split/replace and syllable smoothing",
+  "contributes": {
+    "strings": [
+      "strings/strings.json"
+    ]
+  }
+}
