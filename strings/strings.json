@@ -1,0 +1,74 @@
+{
+  "title": {
+    "default": "Ruby editor",
+    "zh-CN": "注音编辑器"
+  },
+  "add": {
+    "default": "Add Ruby",
+    "zh-CN": "添加注音"
+  },
+  "applyAll": {
+    "default": "Apply to matching words",
+    "zh-CN": "应用到所有相同单词"
+  },
+  "rubyInput": {
+    "default": "Ruby {index}",
+    "zh-CN": "注音 {index}"
+  },
+  "editFailed": {
+    "default": "Could not edit Ruby",
+    "zh-CN": "注音修改失败"
+  },
+  "segment": {
+    "cs-CZ": "Ruby Segmentation",
+    "da-DK": "Ruby Segmentating",
+    "en-US": "Ruby Segmentation",
+    "es-ES": "Segmentación Ruby",
+    "fr-FR": "Ruby Segmentation",
+    "id-ID": "Segmentasi Furigana/Ruby",
+    "pl-PL": "Ruby Segmentation",
+    "pt-BR": "Ruby Segmentation",
+    "ru-RU": "Ruby Segmentation",
+    "sk-SK": "Ruby Segmentation",
+    "zh-CN": "注音分词",
+    "default": "Ruby Segmentation"
+  },
+  "generate": {
+    "en-US": "Auto Ruby",
+    "id-ID": "Anotasi Ruby Otomatis",
+    "zh-CN": "自动注音",
+    "default": "Auto Ruby"
+  },
+  "warningPrefix": {
+    "default": "You are using the experimental",
+    "zh-CN": "你正在使用测试中的"
+  },
+  "ruby": {
+    "default": "Ruby",
+    "zh-CN": "注音"
+  },
+  "warningSuffix": {
+    "default": "feature",
+    "zh-CN": "功能"
+  },
+  "warningBody": {
+    "default": "After adding Ruby, saved files require a parser that supports this structure.",
+    "zh-CN": "一旦你添加了注音内容，保存的文件将无法被不支持该结构的解析器使用"
+  },
+  "warningDetails": {
+    "default": "Unsupported parsers may omit text or display it incorrectly.",
+    "zh-CN": "如果仍要在不支持的解析器中使用，可能会出现缺少文字等现象"
+  },
+  "understood": {
+    "default": "I understand",
+    "zh-CN": "我已了解"
+  },
+  "distribute": {
+    "default": "Distribute romanization",
+    "zh-CN": "自动分配罗马音"
+  },
+  "autoSegment": {
+    "default": "Auto segmentation",
+    "zh-CN": "自动分词"
+  }
+}
