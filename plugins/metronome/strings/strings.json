@@ -1,0 +1,75 @@
+{
+  "sidebar.bpm.analyzing": {
+    "default": "Analyzing",
+    "zh-CN": "正在分析",
+    "en-US": "Analyzing"
+  },
+  "sidebar.bpm.halve": {
+    "default": "Halve BPM",
+    "zh-CN": "减半 BPM",
+    "en-US": "Halve BPM"
+  },
+  "sidebar.bpm.double": {
+    "default": "Double BPM",
+    "zh-CN": "加倍 BPM",
+    "en-US": "Double BPM"
+  },
+  "sidebar.bpm.reset": {
+    "default": "Reset BPM",
+    "zh-CN": "重置 BPM",
+    "en-US": "Reset BPM"
+  },
+  "sidebar.bpm.followPlaybackRate": {
+    "default": "Follow audio playback speed",
+    "zh-CN": "跟随音频播放倍速",
+    "en-US": "Follow audio playback speed"
+  },
+  "sidebar.bpm.showBeatLines": {
+    "default": "Show beats on spectrogram",
+    "zh-CN": "在频谱图上显示拍子",
+    "en-US": "Show beats on spectrogram"
+  },
+  "sidebar.bpm.slidingWindowTip": {
+    "default": "Only the last 10 calibration points are used to calculate BPM",
+    "zh-CN": "只会使用最近 10 次校准数据计算 BPM",
+    "en-US": "Only the last 10 calibration points are used to calculate BPM"
+  },
+  "sidebar.bpm.manualCalibration": {
+    "default": "Manual tap calibration",
+    "zh-CN": "手动打拍校准",
+    "en-US": "Manual tap calibration"
+  },
+  "sidebar.bpm.spectrogramCalibration": {
+    "default": "Calibrate with Spectrogram",
+    "zh-CN": "使用频谱图校准",
+    "en-US": "Calibrate with Spectrogram"
+  },
+  "sidebar.bpm.tapInstructionPrefix": {
+    "default": "Press ",
+    "zh-CN": "根据节拍按下 ",
+    "en-US": "Press "
+  },
+  "sidebar.bpm.tapInstructionSuffix": {
+    "default": " or click here to the beat",
+    "zh-CN": " 键或点击此处",
+    "en-US": " or click here to the beat"
+  },
+  "sidebar.bpm.clickOnSpectrogramToCalibrate": {
+    "default": "Click on spectrogram to calibrate",
+    "zh-CN": "在频谱图上点击以校准",
+    "en-US": "Click on spectrogram to calibrate"
+  },
+  "sidebar.bpm.title": {
+    "default": "BPM",
+    "en-US": "BPM",
+    "zh-CN": "BPM"
+  },
+  "sidebar.bpm.dismissTip": {
+    "default": "Dismiss tip",
+    "zh-CN": "关闭提示"
+  },
+  "sidebar.bpm.back": {
+    "default": "Exit calibration",
+    "zh-CN": "退出校准"
+  }
+}
