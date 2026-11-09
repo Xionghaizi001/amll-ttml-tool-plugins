@@ -7,7 +7,9 @@ AMLL TTML Tool 插件源码总仓库。每个 `plugins/<名称>/` 都是独立�
 | 目录 | 用途 |
 | --- | --- |
 | [formats](plugins/formats) | 歌词格式支持 |
+| [github](plugins/github) | GitHub PAT 登录、身份查询与带凭据 POST（非内置） |
 | [hot-reload-demo](plugins/hot-reload-demo) | 热重载示例 |
+| [lrclib](plugins/lrclib) | LRCLIB 搜索、预览与导入 |
 | [metadata](plugins/metadata) | 元数据工具 |
 | [metronome](plugins/metronome) | 节拍器 |
 | [multi-file-demo](plugins/multi-file-demo) | 多文件插件示例 |

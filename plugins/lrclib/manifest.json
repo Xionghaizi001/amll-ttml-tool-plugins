@@ -1,0 +1,18 @@
+{
+  "id": "builtin.lrclib",
+  "name": "LRCLIB Import",
+  "version": "1.0.0",
+  "apiVersion": 0,
+  "kind": "function",
+  "runtime": "trusted-js",
+  "entry": "index.js",
+  "capabilities": [
+    "network.http"
+  ],
+  "description": "Search, preview and import lyrics from LRCLIB",
+  "contributes": {
+    "strings": [
+      "strings/strings.json"
+    ]
+  }
+}
