@@ -1,13 +1,13 @@
 {
   "id": "builtin.metadata",
   "name": "Metadata Editor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "apiVersion": 0,
   "kind": "function",
   "runtime": "trusted-js",
   "entry": "index.js",
   "capabilities": [],
-  "description": "Edit lyric metadata with validation and drag-and-drop",
+  "description": "Edit lyric metadata and connect metadata providers through a public API",
   "contributes": {
     "strings": [
       "strings/strings.json"

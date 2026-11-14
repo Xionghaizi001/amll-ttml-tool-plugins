@@ -42,7 +42,7 @@ importers:
 packages:
 
   '@amll-ttml-tool/plugin-api@file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz':
-    resolution: {integrity: sha512-li1yoN1x9ydCmjWkGuyDmzeHAeNyRjJcDhoy3epNWPAta41FsIRhBKjQVUUwqgbi943+tQKDqmoQDG4UHmQ7og==, tarball: file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz}
+    resolution: {integrity: sha512-J2wefhjNXlgjRx4gLfH2c6H+cTZhmklvWoEY9i8gTmFNisMyxSMTh8/qPE75gGqGHsgLmMKFaqQAYyCffTmJgg==, tarball: file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz}
     version: 0.1.0
     peerDependencies:
       vitest: ^4.0.0
@@ -51,7 +51,7 @@ packages:
         optional: true
 
   '@amll-ttml-tool/plugin-sdk-js@file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz':
-    resolution: {integrity: sha512-N72A29LCkNWkPg92pM/p9Okz0oE1MmXMgR0ozg6oiQxUWYxSD9tQNSjnKt3Wi15vbHLN/WUCbKKhADI9O1sM4A==, tarball: file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz}
+    resolution: {integrity: sha512-gW3tGVwBhHHVKBfM5MT7ENblW0+tO++LTPSNql86b+9yN5tRfjDWAkB/sJSuHG6Q0BITfmsKQ+ZfU5NbuX3BVQ==, tarball: file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz}
     version: 0.1.0
     peerDependencies:
       '@amll-ttml-tool/plugin-api': ^0.1.0
@@ -64,7 +64,7 @@ packages:
         optional: true
 
   '@amll-ttml-tool/plugin-toolkit@file:vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz':
-    resolution: {integrity: sha512-TAnRm9/X0hNW/ofMAgVl/F6YqVy39hbZS+3+PGwneiCNlZAlgRsnBwTVVcywWuM8DhTuPYHO7gWPpnJFCZVLjg==, tarball: file:vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz}
+    resolution: {integrity: sha512-4EfyqkNeCb4uot3+dLGVY1XG/ze0LA9Y88ZhQNRwP4kruSm7C6NQXm94JTjygUpJqR37Rpld7S+IAH0BYI7hmA==, tarball: file:vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz}
     version: 0.1.0
     hasBin: true
 

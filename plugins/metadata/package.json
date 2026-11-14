@@ -1,13 +1,14 @@
 {
   "name": "amll-ttml-tool-plugin-metadata",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "amll-plugin build",
-    "test": "amll-plugin test",
-    "pack": "amll-plugin pack",
-    "serve": "amll-plugin serve"
+    "build": "node scripts/render-docs.mjs && amll-plugin build",
+    "test": "node scripts/render-docs.mjs && amll-plugin test",
+    "pack": "node scripts/render-docs.mjs && amll-plugin pack",
+    "serve": "amll-plugin serve",
+    "docs:build": "node scripts/render-docs.mjs"
   },
   "devDependencies": {
     "vitest": "^4.1.10",

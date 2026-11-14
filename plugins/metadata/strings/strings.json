@@ -463,5 +463,150 @@
   "deleteValue": {
     "default": "Delete value",
     "zh-CN": "删除条目"
+  },
+  "providers.title": {
+    "zh-CN": "元数据提供者",
+    "en-US": "Metadata providers",
+    "default": "Metadata providers"
+  },
+  "providers.description": {
+    "zh-CN": "每个平台可勾选多个来源；获取时合并结果并追加去重。至少有一个已勾选的可用来源时显示获取按钮。",
+    "en-US": "Select multiple sources per platform. Fetching merges and deduplicates their results. The button appears when at least one selected source is available.",
+    "default": "Select multiple sources per platform. Fetching merges and deduplicates their results. The button appears when at least one selected source is available."
+  },
+  "providers.none": {
+    "zh-CN": "不使用",
+    "en-US": "None",
+    "default": "None"
+  },
+  "providers.docs": {
+    "zh-CN": "开发文档",
+    "en-US": "Developer guide",
+    "default": "Developer guide"
+  },
+  "providers.fetch": {
+    "zh-CN": "获取元数据",
+    "en-US": "Fetch metadata",
+    "default": "Fetch metadata"
+  },
+  "providers.fetchFailed": {
+    "zh-CN": "获取元数据失败",
+    "en-US": "Failed to fetch metadata",
+    "default": "Failed to fetch metadata"
+  },
+  "providers.saveFailed": {
+    "zh-CN": "保存来源设置失败",
+    "en-US": "Failed to save provider settings",
+    "default": "Failed to save provider settings"
+  },
+  "providers.loadFailed": {
+    "zh-CN": "加载来源设置失败",
+    "en-US": "Failed to load provider settings",
+    "default": "Failed to load provider settings"
+  },
+  "providers.unavailable": {
+    "zh-CN": "元数据来源不可用",
+    "en-US": "Metadata provider unavailable",
+    "default": "Metadata provider unavailable"
+  },
+  "providers.stale": {
+    "zh-CN": "来源或项目已变更，请重新获取",
+    "en-US": "Provider or project changed; fetch again",
+    "default": "Provider or project changed; fetch again"
+  },
+  "providers.intro": {
+    "zh-CN": "为不同音乐平台连接你信任的资料来源，在编辑歌词时一键补全曲名、艺术家与专辑信息。",
+    "en-US": "Connect trusted sources for each music platform to fill in song titles, artists and albums while editing lyrics.",
+    "default": "Connect trusted sources for each music platform to fill in song titles, artists and albums while editing lyrics."
+  },
+  "providers.platforms": {
+    "zh-CN": "平台与来源",
+    "en-US": "Platforms & sources",
+    "default": "Platforms & sources"
+  },
+  "providers.activeCount": {
+    "zh-CN": "已启用 {count} / 4",
+    "en-US": "{count} / 4 enabled",
+    "default": "{count} / 4 enabled"
+  },
+  "providers.sourceCount": {
+    "zh-CN": "{count} 个可用来源",
+    "en-US": "{count} available sources",
+    "default": "{count} available sources"
+  },
+  "providers.enabled": {
+    "zh-CN": "已启用",
+    "en-US": "Enabled",
+    "default": "Enabled"
+  },
+  "providers.disabled": {
+    "zh-CN": "未启用",
+    "en-US": "Disabled",
+    "default": "Disabled"
+  },
+  "providers.missing": {
+    "zh-CN": "来源不可用",
+    "en-US": "Unavailable",
+    "default": "Unavailable"
+  },
+  "providers.sourceLabel": {
+    "zh-CN": "元数据来源（可多选）",
+    "en-US": "Metadata sources (multiple)",
+    "default": "Metadata sources (multiple)"
+  },
+  "providers.enabledHint": {
+    "zh-CN": "点击获取将合并已勾选来源的结果，追加去重且可一次撤销。",
+    "en-US": "Fetching merges results from selected sources in one undoable edit.",
+    "default": "Fetching merges results from selected sources in one undoable edit."
+  },
+  "providers.disabledHint": {
+    "zh-CN": "勾选一个或多个来源后显示获取按钮；全部取消则隐藏。",
+    "en-US": "Select one or more sources to show the fetch button; clear all to hide it.",
+    "default": "Select one or more sources to show the fetch button; clear all to hide it."
+  },
+  "providers.missingHint": {
+    "zh-CN": "已保存的来源当前不可用，重新启用来源插件后会自动恢复。",
+    "en-US": "The saved source is unavailable. Re-enable its plugin to restore it.",
+    "default": "The saved source is unavailable. Re-enable its plugin to restore it."
+  },
+  "providers.emptyHint": {
+    "zh-CN": "还没有可用来源。请先启用提供元数据的插件，再回来为平台选择来源。",
+    "en-US": "No sources are available yet. Enable a metadata provider plugin, then select it for a platform.",
+    "default": "No sources are available yet. Enable a metadata provider plugin, then select it for a platform."
+  },
+  "providers.developerTitle": {
+    "zh-CN": "接入你自己的元数据来源",
+    "en-US": "Connect your own metadata source",
+    "default": "Connect your own metadata source"
+  },
+  "providers.developerDescription": {
+    "zh-CN": "提供者可以是插件的一部分功能。了解如何注册来源、调用元数据接口；文档可离线阅读并导出。",
+    "en-US": "Providers can be one feature of a plugin. Learn to register sources and use the metadata API; read offline or export the guide.",
+    "default": "Providers can be one feature of a plugin. Learn to register sources and use the metadata API; read offline or export the guide."
+  },
+  "providers.footer": {
+    "zh-CN": "设置自动保存 · 获取结果追加去重 · 文档修改支持撤销",
+    "en-US": "Settings save automatically · Fetched values are appended and deduplicated · Document edits can be undone",
+    "default": "Settings save automatically · Fetched values are appended and deduplicated · Document edits can be undone"
+  },
+  "providers.back": {
+    "zh-CN": "返回元数据提供者",
+    "en-US": "Back to metadata providers",
+    "default": "Back to metadata providers"
+  },
+  "providers.exportMarkdown": {
+    "zh-CN": "导出 Markdown",
+    "en-US": "Export Markdown",
+    "default": "Export Markdown"
+  },
+  "providers.noSources": {
+    "zh-CN": "暂无可用来源",
+    "en-US": "No available sources",
+    "default": "No available sources"
+  },
+  "providers.partialFailed": {
+    "zh-CN": "部分来源未能获取元数据，已合并其他来源的结果",
+    "en-US": "Some sources failed; results from other sources were merged",
+    "default": "Some sources failed; results from other sources were merged"
   }
 }

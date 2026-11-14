@@ -3,6 +3,7 @@ import {
 	AlbumRegular,
 	Delete16Regular,
 	Info16Regular,
+	GlobeSearch20Regular,
 	MusicNote1Regular,
 	NumberSymbol16Regular,
 	Open16Regular,
@@ -15,6 +16,7 @@ import {
 	IconButton,
 	Text,
 	TextField,
+	Spinner,
 } from "@radix-ui/themes";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -39,6 +41,8 @@ import {
 } from "./metadata";
 import type { PluginMetadataEntryV0 as TTMLMetadata } from "@amll-ttml-tool/plugin-api";
 import { styles, css } from "./styles";
+import type { MetadataService } from "./providers";
+import type { MetadataPlatform } from "./api";
 import {
 	AppleMusicIcon,
 	GithubIcon,
@@ -63,6 +67,7 @@ interface SelectOption {
 
 interface MetadataItemEditorProps {
 	host: TrustedJsHostV0;
+	service: MetadataService;
 	entry: TTMLMetadata | null;
 	option: SelectOption;
 }
@@ -78,7 +83,14 @@ const contentVariants = {
 } as const;
 
 const MetadataItemEditor = memo(
-	({ entry, option, host }: MetadataItemEditorProps) => {
+	({ entry, option, host, service }: MetadataItemEditorProps) => {
+		useSyncExternalStore(
+			service.subscribe,
+			service.getVersion,
+			service.getVersion,
+		);
+		const [fetching, setFetching] = useState<number | null>(null);
+		const fetchingRef = useRef(false);
 		const t = (key: string, _fallback?: string) => host.i18n.t(key);
 		const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 		const [focusIndex, setFocusIndex] = useState<number | null>(null);
@@ -235,6 +247,41 @@ const MetadataItemEditor = memo(
 												: undefined
 									}
 								/>
+								{service.selected(option.value).length > 0 && (
+									<IconButton
+										variant="soft"
+										disabled={fetching !== null || !value.trim() || !isValid}
+										title={t("providers.fetch")}
+										aria-label={t("providers.fetch")}
+										onClick={async () => {
+											if (fetchingRef.current) return;
+											fetchingRef.current = true;
+											setFetching(index);
+											try {
+												await service.fetch(
+													option.value as MetadataPlatform,
+													value.trim(),
+												);
+											} catch (error) {
+												if (service.isActive())
+													host.ui.notify({
+														level: "warning",
+														message: t("providers.fetchFailed"),
+														detail: String(error),
+													});
+											} finally {
+												fetchingRef.current = false;
+												setFetching(null);
+											}
+										}}
+									>
+										{fetching === index ? (
+											<Spinner size="1" />
+										) : (
+											<GlobeSearch20Regular />
+										)}
+									</IconButton>
+								)}
 								{option.isLinkable && (
 									<IconButton
 										disabled={!isButtonEnabled}
@@ -290,7 +337,13 @@ const MetadataItemEditor = memo(
 	},
 );
 
-export const MetadataEditor = ({ host }: { host: TrustedJsHostV0 }) => {
+export const MetadataEditor = ({
+	host,
+	service,
+}: {
+	host: TrustedJsHostV0;
+	service: MetadataService;
+}) => {
 	const [customKey, setCustomKey] = useState("");
 	useSyncExternalStore(
 		(listener) => {
@@ -622,6 +675,7 @@ export const MetadataEditor = ({ host }: { host: TrustedJsHostV0 }) => {
 							>
 								<MetadataItemEditor
 									host={host}
+									service={service}
 									entry={activeEntry}
 									option={activeOption}
 								/>
