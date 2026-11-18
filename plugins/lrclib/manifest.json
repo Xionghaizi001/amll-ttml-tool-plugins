@@ -7,8 +7,10 @@
   "runtime": "trusted-js",
   "entry": "index.js",
   "capabilities": [
-    "network.http"
+    "network.http",
+    "storage.kv"
   ],
+  "networkDomains": ["api.github.com"],
   "description": "Search, preview and import lyrics from LRCLIB",
   "contributes": {
     "strings": [
@@ -16,3 +18,6 @@
     ]
   }
 }
+
+
+

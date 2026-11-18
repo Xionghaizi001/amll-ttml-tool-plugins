@@ -1,144 +1,138 @@
-import { useEffect, useState } from "react";
-import { Button, Flex, Heading, Text, TextField } from "@radix-ui/themes";
-import type {
-	GithubIdentityV0,
-	TrustedJsHostV0,
-} from "@amll-ttml-tool/plugin-sdk-js";
+import { useCallback, useEffect, useState } from "react";
+import { Badge, Box, Button, Card, Flex, Heading, Link, Separator, Text, TextField } from "@radix-ui/themes";
+import type { GithubIdentityV0, TrustedJsHostV0 } from "@amll-ttml-tool/plugin-sdk-js";
 import { icon as githubIcon } from "../manifest.json";
 
 export function describeIdentity(identity: GithubIdentityV0): string {
 	switch (identity.status) {
-		case "ok":
-			return `已登录：${identity.profile.login}（ID: ${identity.profile.id}）`;
-		case "missing-token":
-			return "尚未登录 GitHub";
-		case "invalid-token":
-			return "PAT 无效或已过期";
-		case "user-error":
-			return `GitHub 接口返回错误：${identity.code}`;
-		case "user-missing":
-			return "GitHub 返回的用户信息无效";
-		case "cancelled":
-			return "操作已取消";
-		case "network-error":
-			return "无法连接 GitHub，请检查网络及插件离线开关";
+		case "ok": return `已登录：${identity.profile.login}（ID: ${identity.profile.id}）`;
+		case "missing-token": return "尚未登录 GitHub";
+		case "invalid-token": return "PAT 无效或已过期";
+		case "user-error": return `GitHub 接口返回错误：${identity.code}`;
+		case "user-missing": return "GitHub 返回的用户信息无效";
+		case "cancelled": return "操作已取消";
+		case "network-error": return "无法连接 GitHub，请检查网络及插件离线开关";
 	}
 }
 
-export function Settings({
-	host,
-	signal,
-}: {
-	host: TrustedJsHostV0;
-	signal: AbortSignal;
-}) {
+function statusTone(identity: GithubIdentityV0 | null) {
+	if (!identity || identity.status === "missing-token") return "gray" as const;
+	if (identity.status === "ok") return "green" as const;
+	return "red" as const;
+}
+
+export function Settings({ host, signal }: { host: TrustedJsHostV0; signal: AbortSignal }) {
 	const [token, setToken] = useState("");
+	const [identity, setIdentity] = useState<GithubIdentityV0 | null>(null);
 	const [message, setMessage] = useState("正在检查登录状态…");
 	const [busy, setBusy] = useState(true);
-	useEffect(() => {
-		let active = true;
-		void host.github
-			.getIdentity()
-			.then((result) => {
-				if (active && !signal.aborted) {
-					setMessage(describeIdentity(result));
-					setBusy(false);
-				}
-			})
-			.catch(() => {
-				if (active) {
-					setMessage("无法读取登录状态");
-					setBusy(false);
-				}
-			});
-		return () => {
-			active = false;
-		};
+
+	const refresh = useCallback(async () => {
+		setBusy(true);
+		try {
+			const result = await host.github.getIdentity();
+			if (!signal.aborted) {
+				setIdentity(result);
+				setMessage(describeIdentity(result));
+			}
+		} catch {
+			if (!signal.aborted) setMessage("无法读取登录状态");
+		} finally {
+			if (!signal.aborted) setBusy(false);
+		}
 	}, [host, signal]);
+
+	useEffect(() => { void refresh(); }, [refresh]);
+
 	const run = async (action: () => Promise<GithubIdentityV0>) => {
 		setBusy(true);
 		try {
 			const result = await action();
-			if (!signal.aborted) setMessage(describeIdentity(result));
+			if (!signal.aborted) {
+				setIdentity(result);
+				setMessage(describeIdentity(result));
+			}
 		} catch {
 			if (!signal.aborted) setMessage("操作失败，无法读写本地凭据。请重试。");
 		} finally {
 			setToken("");
-			setBusy(false);
+			if (!signal.aborted) setBusy(false);
 		}
 	};
+
+	const loggedIn = identity?.status === "ok";
 	return (
-		<Flex direction="column" gap="4" style={{ maxWidth: 640 }}>
-			<Flex align="center" gap="3">
-				<img src={githubIcon} width={40} height={40} alt="" />
-				<Heading size="5">GitHub</Heading>
-			</Flex>
-			<Text as="p">
-				使用 Personal Access Token 登录，供歌词提交与审阅等插件调用。
-			</Text>
-			<Text as="p" size="2">
-				PAT
-				由宿主保存在此设备的本地存储中（未加密），不写入插件数据或歌词文件。其他插件可通过接口使用当前账号发送请求，但不会获得
-				PAT。仅身份查询无需额外仓库权限；提交时按目标仓库授予最小权限。
-			</Text>
-			<a
-				href="https://github.com/settings/personal-access-tokens/new"
-				target="_blank"
-				rel="noreferrer"
-			>
-				在 GitHub 创建 PAT
-			</a>
-			<form
-				onSubmit={(event) => {
-					event.preventDefault();
-					if (!busy && token.trim())
-						void run(() => host.github.authenticate(token));
-				}}
-			>
-				<Flex direction="column" gap="3">
-					<label htmlFor="github-pat">Personal Access Token</label>
-					<TextField.Root
-						id="github-pat"
-						type="password"
-						autoComplete="off"
-						spellCheck={false}
-						value={token}
-						onChange={(event) => setToken(event.target.value)}
-						disabled={busy}
-						placeholder="github_pat_… / ghp_…"
-					/>
-					<Flex gap="2" wrap="wrap">
-						<Button type="submit" disabled={busy || !token.trim()}>
-							验证并保存
-						</Button>
-						<Button
-							type="button"
-							variant="soft"
-							disabled={busy}
-							onClick={() => void run(() => host.github.getIdentity())}
-						>
-							刷新身份
-						</Button>
-						<Button
-							type="button"
-							variant="soft"
-							color="red"
-							disabled={busy}
-							onClick={() =>
-								void run(async () => {
-									host.github.logout();
-									return { status: "missing-token" };
-								})
-							}
-						>
-							退出并删除 PAT
-						</Button>
+		<div className="github-settings">
+			<style>{settingsCss}</style>
+			<header className="github-settings-header">
+				<div className="github-settings-mark"><img src={githubIcon} width={44} height={44} alt="" /></div>
+				<Box style={{ minWidth: 0, flex: 1 }}>
+					<Text size="2" color="gray">账户与访问</Text>
+					<Heading size="7" mt="1">GitHub</Heading>
+					<Text as="p" size="2" color="gray" mt="2" style={{ lineHeight: 1.7 }}>
+						登录后，歌词提交和审阅插件可以代表你的 GitHub 账号发送请求。
+					</Text>
+				</Box>
+			</header>
+
+			<Card size="3" className="github-account-card">
+				<Flex align="center" justify="between" gap="3" wrap="wrap">
+					<Flex align="center" gap="3">
+						<div className="github-card-icon" aria-hidden="true"><span aria-hidden="true">●</span></div>
+						<Box>
+							<Text size="1" color="gray">当前账户</Text>
+							<Heading as="h2" size="4" mt="1">{loggedIn ? identity.profile.login : "未连接 GitHub"}</Heading>
+						</Box>
 					</Flex>
+					<Badge color={statusTone(identity)} variant="soft" size="2">{busy ? "检查中…" : loggedIn ? "已连接" : "未连接"}</Badge>
 				</Flex>
-			</form>
-			<Text as="p" role="status" aria-live="polite">
-				{message}
-			</Text>
-		</Flex>
+				<Separator size="4" my="4" />
+				<Flex align="start" gap="2">
+					{loggedIn ? <span className="github-success" aria-hidden="true">✓</span> : <span className="github-muted" aria-hidden="true">i</span>}
+					<Text as="p" size="2" color="gray" role="status" aria-live="polite">{message}</Text>
+				</Flex>
+				{loggedIn && <Text as="p" size="1" color="gray" mt="2">账号 ID：{identity.profile.id}</Text>}
+				<Flex gap="2" mt="4" wrap="wrap">
+					<Button variant="soft" disabled={busy} onClick={() => void refresh()}>刷新身份</Button>
+					{loggedIn && <Button variant="soft" color="red" disabled={busy} onClick={() => void run(async () => { host.github.logout(); return { status: "missing-token" }; })}>退出并删除 PAT</Button>}
+				</Flex>
+			</Card>
+
+			<Card size="3">
+				<Flex align="center" gap="3" mb="2">
+					<div className="github-card-icon" aria-hidden="true"><span aria-hidden="true">◆</span></div>
+					<Heading as="h2" size="4">Personal Access Token</Heading>
+				</Flex>
+				<Text as="p" size="2" color="gray" mb="4" style={{ lineHeight: 1.7 }}>
+					使用 fine-grained PAT 或 classic PAT。验证成功后才会替换当前凭据。
+				</Text>
+				<form onSubmit={(event) => { event.preventDefault(); if (!busy && token.trim()) void run(() => host.github.authenticate(token)); }}>
+					<Flex direction="column" gap="3">
+						<Text as="label" size="2" weight="medium" htmlFor="github-pat">Token</Text>
+						<TextField.Root id="github-pat" type="password" autoComplete="off" spellCheck={false} value={token} onChange={(event) => setToken(event.target.value)} disabled={busy} placeholder="github_pat_… / ghp_…" />
+						<Flex align="center" justify="between" gap="3" wrap="wrap">
+							<Link href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer" size="2">在 GitHub 创建 PAT ↗</Link>
+							<Button type="submit" disabled={busy || !token.trim()}><span aria-hidden="true">↥</span>验证并保存</Button>
+						</Flex>
+					</Flex>
+				</form>
+			</Card>
+
+			<Box className="github-security-note">
+				<Flex align="start" gap="2"><span className="github-muted" aria-hidden="true">!</span><Text size="2">PAT 由宿主保存在本机 localStorage（未加密），不会写入插件数据或歌词文件。插件只获得当前账号身份和 GitHub API 操作结果。</Text></Flex>
+			</Box>
+		</div>
 	);
 }
+
+const settingsCss = `
+.github-settings { box-sizing: border-box; width: 100%; max-width: 760px; margin: 0 auto; padding: clamp(20px, 4vw, 40px); display: flex; flex-direction: column; gap: 18px; }
+.github-settings-header { display: flex; align-items: flex-start; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--gray-a5); }
+.github-settings-mark { width: 64px; height: 64px; flex: 0 0 auto; display: grid; place-items: center; border-radius: var(--radius-4); background: var(--gray-a3); border: 1px solid var(--gray-a5); }
+.github-settings-mark img { border-radius: 12px; }
+.github-card-icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--radius-3); color: var(--accent-11); background: var(--accent-a3); }
+.github-success { color: var(--green-11); flex-shrink: 0; margin-top: 2px; }
+.github-muted { color: var(--gray-10); flex-shrink: 0; margin-top: 2px; }
+.github-security-note { padding: 14px 16px; border: 1px solid var(--gray-a5); border-radius: var(--radius-3); color: var(--gray-11); line-height: 1.7; }
+@media (max-width: 520px) { .github-settings-header { flex-direction: column; } .github-settings-mark { width: 52px; height: 52px; } }
+`;
