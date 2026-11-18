@@ -1,12 +1,12 @@
 {
   "id": "builtin.metronome",
   "name": "Metronome",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 0,
   "kind": "function",
   "runtime": "trusted-js",
   "entry": "index.js",
-  "capabilities": [],
+  "capabilities": ["ui.notify"],
   "description": "BPM analysis display, tap calibration and spectrogram beat lines",
   "contributes": {
     "strings": [

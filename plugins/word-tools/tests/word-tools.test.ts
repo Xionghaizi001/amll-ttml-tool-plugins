@@ -50,6 +50,7 @@ const segmentation: MockTrustedJsHost["segmentation"] = {
 };
 const makeHost = (lines: PluginLineV0[]) =>
 	new MockTrustedJsHost({
+		capabilities: ["ui.notify"],
 		pluginId: "builtin.word-tools",
 		segmentation,
 		document: { revision: 0, metadata: [], lines },

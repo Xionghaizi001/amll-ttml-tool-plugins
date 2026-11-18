@@ -2,12 +2,12 @@
   "id": "lyrics.linter",
   "name": "Lyrics Linter",
   "author": "Xionghaizi001",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 0,
   "kind": "function",
   "runtime": "trusted-js",
   "entry": "index.js",
-  "capabilities": [],
+  "capabilities": ["ui.notify"],
   "description": "实时歌词检查、离线英语拼写词典与可配置的规则等级",
   "contributes": { "strings": ["strings/strings.json"] }
 }

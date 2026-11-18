@@ -71,6 +71,7 @@ describe("sync line timestamps", () => {
 	it("runs menu -> confirm -> one transaction -> undo, and does nothing when cancelled", async () => {
 		let confirm = false;
 		const host = new MockTrustedJsHost({
+			capabilities: ["ui.notify"],
 			pluginId: SYNC_LINE_TIMESTAMPS_PLUGIN_ID,
 			document: fixture(),
 			strings,

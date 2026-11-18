@@ -1,12 +1,13 @@
 {
   "id": "builtin.lrclib",
   "name": "LRCLIB Import",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 0,
   "kind": "function",
   "runtime": "trusted-js",
   "entry": "index.js",
   "capabilities": [
+    "ui.notify",
     "network.http",
     "storage.kv"
   ],

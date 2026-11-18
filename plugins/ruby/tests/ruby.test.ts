@@ -25,6 +25,7 @@ const makeHost = (
 	words = [word(), { ...word("w2"), startTime: 1000, endTime: 2000 }],
 ) =>
 	new MockTrustedJsHost({
+		capabilities: ["ui.notify"],
 		pluginId: "builtin.ruby",
 		document: {
 			revision: 0,
@@ -202,6 +203,7 @@ it("skips unselected lines during generation", () => {
 		words: [word("other")],
 	});
 	const selected = new MockTrustedJsHost({
+		capabilities: ["ui.notify"],
 		pluginId: "builtin.ruby",
 		document: snapshot,
 		selection: { lineIds: ["l2"], wordIds: [] },

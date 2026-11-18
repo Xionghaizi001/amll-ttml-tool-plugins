@@ -1,5 +1,5 @@
 {
-  "id":"builtin.segmentation", "name":"Segmentation Tools", "version":"1.1.0", "apiVersion":0,
-  "kind":"function", "runtime":"trusted-js", "entry":"index.js", "capabilities":[], "dependencies":[{"id":"builtin.word-tools", "version":"^1.0.0"}],
+  "id":"builtin.segmentation", "name":"Segmentation Tools", "version":"1.1.1", "apiVersion":0,
+  "kind":"function", "runtime":"trusted-js", "entry":"index.js", "capabilities":["ui.notify"], "dependencies":[{"id":"builtin.word-tools", "version":"^1.0.0"}],
   "description":"Automatic and advanced lyric segmentation", "contributes":{"strings":["strings/strings.json"]}
 }

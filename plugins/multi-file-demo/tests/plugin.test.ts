@@ -4,7 +4,7 @@ import { MockTrustedJsHost, createTrustedJsHostUnderTest } from "@amll-ttml-tool
 import { activate } from "../src/plugin";
 
 const pluginId = "example.multi-file-hot-reload-demo";
-const create = () => new MockTrustedJsHost({ pluginId, document: {
+const create = () => new MockTrustedJsHost({ capabilities: ["ui.notify"], pluginId, document: {
   revision: 0, metadata: [], lines: [{ id: "l1", words: [], translation: "", romanization: "", isBackground: false, isDuet: false, startTime: 0, endTime: 100, ignoreSync: false }],
 } });
 runHostContractTests(() => {
@@ -31,6 +31,7 @@ it("cleans a delayed task owned by a module", async () => {
   try {
     await host.executeCommand(`${pluginId}.delayed`);
     const notifications = host.notifications.length;
+		expect(notifications).toBeGreaterThan(0);
     controller.abort();
     cleanup?.();
     await vi.advanceTimersByTimeAsync(6000);

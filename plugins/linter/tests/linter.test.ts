@@ -66,7 +66,7 @@ describe("word rules", () => {
 });
 
 function makeHost() {
-  return new MockTrustedJsHost({ pluginId: "lyrics.linter", document: {
+  return new MockTrustedJsHost({ capabilities: ["ui.notify"], pluginId: "lyrics.linter", document: {
     revision: 0, metadata: [], lines: [{
       id: "line", startTime: 0, endTime: 1000, translation: "", romanization: "",
       isBackground: false, isDuet: false, ignoreSync: false,

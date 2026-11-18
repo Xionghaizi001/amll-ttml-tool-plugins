@@ -6,6 +6,7 @@ import { activate } from "../src/plugin";
 
 function setup() {
 	const host = new MockTrustedJsHost({
+		capabilities: ["ui.notify"],
 		pluginId: "builtin.metadata",
 		document: {
 			revision: 0,

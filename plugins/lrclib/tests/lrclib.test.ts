@@ -19,7 +19,7 @@ const track = {
 const options = { autoSegment: false, extractBackground: false };
 const signal = () => new AbortController().signal;
 const host = (extra = {}) =>
-	new MockTrustedJsHost({ pluginId: "builtin.lrclib", ...extra });
+	new MockTrustedJsHost({ capabilities: ["ui.notify"], pluginId: "builtin.lrclib", ...extra });
 describe("LRCLIB", () => {
 	it("parses duplicate/multiple timestamps, translation, romanization and trailing blank timing", () => {
 		const lines = parseLrc(track.syncedLyrics + "\n[00:03.00]");

@@ -10,8 +10,8 @@ export function activate(context: TrustedJsActivationContextV0) {
 export default definePlugin({
   id: "example.multi-file-hot-reload-demo",
   name: "多文件热重载示例",
-  version: "0.1.0",
+  version: "0.1.1",
   description: "验证多文件 trusted-js 项目的构建、监听和插件级热重载。",
-  capabilities: [],
+  capabilities: ["ui.notify"],
   activate,
 });

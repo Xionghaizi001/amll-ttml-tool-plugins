@@ -133,6 +133,7 @@ describe("time shift algorithm (SDK ops)", () => {
 describe("time shift plugin on the mock trusted host (Node)", () => {
 	it("runs menu -> command -> form -> one transaction -> notification -> undo", async () => {
 		const host = new MockTrustedJsHost({
+			capabilities: ["ui.notify"],
 			pluginId: TIME_SHIFT_PLUGIN_ID,
 			document: projectedFixture(),
 			selection: { lineIds: ["line-1"], wordIds: [] },
@@ -177,6 +178,7 @@ describe("time shift plugin on the mock trusted host (Node)", () => {
 
 	it("does nothing when the form is cancelled or the offset is zero", async () => {
 		const host = new MockTrustedJsHost({
+			capabilities: ["ui.notify"],
 			pluginId: TIME_SHIFT_PLUGIN_ID,
 			document: projectedFixture(),
 			onShowForm: submitShift({ amount: 0, scope: "all" }),

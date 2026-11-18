@@ -25,6 +25,8 @@ AMLL TTML Tool 插件源码总仓库。每个 `plugins/<名称>/` 都是独立�
 
 toolkit 和 KRL 不包含在本仓库。插件通过各自 `vendor/` 中固定版本的工具包、API 和 SDK 构建，不依赖宿主或相邻仓库源码。商店服务独立部署，不包含在本仓库。
 
+调用 `host.ui.notify` 的插件必须在 `manifest.json` 或 `definePlugin()` 中声明 `"ui.notify"` 权限；测试中的 `MockTrustedJsHost` 也应传入相同的 `capabilities`。未声明的通知会被新版宿主丢弃，开发模式会弹框提醒。已授权的通知由通知中心统一展示，并遵循用户的显示方式及来源开关设置。
+
 ## 单独开发
 
 使用 Node.js 24 和 pnpm 10.28.2，与 CI 保持一致。例如从仓库根目录运行：

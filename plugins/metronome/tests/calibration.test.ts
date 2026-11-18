@@ -15,7 +15,7 @@ describe("metronome", () => {
 	});
 	it("calibrates, resets analysis, disposes inputs, and restores preferences", async () => {
 		vi.useFakeTimers();
-		const host = new MockTrustedJsHost({ pluginId: "builtin.metronome" });
+		const host = new MockTrustedJsHost({ capabilities: ["ui.notify"], pluginId: "builtin.metronome" });
 		host.setBpmAnalysis({
 			status: "completed",
 			bpm: 100,

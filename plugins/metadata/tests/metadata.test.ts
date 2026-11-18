@@ -11,6 +11,7 @@ import {
 } from "../src/metadata";
 const makeHost = () =>
 	new MockTrustedJsHost({
+		capabilities: ["ui.notify"],
 		pluginId: "builtin.metadata",
 		document: {
 			revision: 0,

@@ -75,7 +75,7 @@ describe("plain text import plugin", () => {
 	});
 
 	it("opens a full-width dialog from the File menu and disposes everything", async () => {
-		const host = new MockTrustedJsHost({ pluginId: PLAIN_TEXT_IMPORT_PLUGIN_ID, strings });
+		const host = new MockTrustedJsHost({ capabilities: ["ui.notify"], pluginId: PLAIN_TEXT_IMPORT_PLUGIN_ID, strings });
 		await activate({ pluginId: PLAIN_TEXT_IMPORT_PLUGIN_ID, host, signal: new AbortController().signal });
 		expect(host.getMenus("menu.file")[0]?.command).toBe(PLAIN_TEXT_IMPORT_COMMAND_ID);
 		expect(host.getViews()[0]).toMatchObject({ id: PLAIN_TEXT_IMPORT_VIEW_ID, kind: "dialog-view", size: "full" });
@@ -88,7 +88,7 @@ describe("plain text import plugin", () => {
 	});
 
 	it("renders the original layout with host Radix controls", async () => {
-		const host = new MockTrustedJsHost({ pluginId: PLAIN_TEXT_IMPORT_PLUGIN_ID, strings, locale: "zh-CN" });
+		const host = new MockTrustedJsHost({ capabilities: ["ui.notify"], pluginId: PLAIN_TEXT_IMPORT_PLUGIN_ID, strings, locale: "zh-CN" });
 		await activate({ pluginId: PLAIN_TEXT_IMPORT_PLUGIN_ID, host, signal: new AbortController().signal });
 		const View = host.getViews()[0].view;
 		const html = renderToString(createElement(Theme, null, createElement(View)));
@@ -102,6 +102,7 @@ describe("plain text import plugin", () => {
 	it("imports through the host import path and keeps the dialog when the document is kept", async () => {
 		let confirmImport = false;
 		const host = new MockTrustedJsHost({
+			capabilities: ["ui.notify"],
 			pluginId: PLAIN_TEXT_IMPORT_PLUGIN_ID,
 			document: { revision: 0, metadata: [], lines: [] },
 			strings,

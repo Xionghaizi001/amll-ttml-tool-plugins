@@ -62,8 +62,8 @@ export function activate({ host, pluginId, signal }: TrustedJsActivationContextV
 export default definePlugin({
   id: "example.hot-reload-demo",
   name: "热重载测试插件",
-  version: "0.1.0",
+  version: "0.1.1",
   description: "手工检查热重载、KV 保留、旧任务取消及失败回退。",
-  capabilities: [],
+  capabilities: ["ui.notify"],
   activate,
 });

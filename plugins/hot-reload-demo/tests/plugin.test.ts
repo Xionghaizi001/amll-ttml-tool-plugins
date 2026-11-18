@@ -4,7 +4,7 @@ import { MockTrustedJsHost, createTrustedJsHostUnderTest } from "@amll-ttml-tool
 import { activate } from "../src/plugin";
 
 const pluginId = "example.hot-reload-demo";
-const create = () => new MockTrustedJsHost({ pluginId, document: {
+const create = () => new MockTrustedJsHost({ capabilities: ["ui.notify"], pluginId, document: {
   revision: 0, metadata: [], lines: [{ id: "l1", words: [], translation: "", romanization: "", isBackground: false, isDuet: false, startTime: 0, endTime: 100, ignoreSync: false }],
 } });
 runHostContractTests(() => {
@@ -32,6 +32,7 @@ it("cancels the old instance's delayed notification on unload", async () => {
   try {
     await host.executeCommand(`${pluginId}.delayed`);
     const count = host.notifications.length;
+		expect(count).toBeGreaterThan(0);
     controller.abort();
     cleanup();
     await vi.advanceTimersByTimeAsync(6000);

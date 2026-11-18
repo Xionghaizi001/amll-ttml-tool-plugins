@@ -1,12 +1,12 @@
 {
   "id": "builtin.sync-line-timestamps",
   "name": "Sync Line Timestamps",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 0,
   "kind": "function",
   "runtime": "trusted-js",
   "entry": "index.js",
-  "capabilities": [],
+  "capabilities": ["ui.notify"],
   "description": "Set every line's start and end time from its first and last word",
   "contributes": { "strings": ["strings/strings.json"] }
 }
