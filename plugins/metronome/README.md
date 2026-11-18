@@ -2,7 +2,7 @@
 
 AMLL TTML Tool 出厂节拍器，插件 id：`builtin.metronome`，版本 1.0.0。
 
-源码仅依赖公开 SDK 与宿主共享 React/Radix。BPM 面板、打拍窗口与锚点算法归插件；音频分析/播放时钟/延迟校准输入/频谱绘制由宿主提供。需要包含 2026-10-26 `bpm.connect/setTapMode/applyCalibration/getTapKeyLabel` 的 SDK 宿主；早期同名 0.1.0 tarball 不具备这些接口。vendor 中是本次构建所用固定副本。
+源码仅依赖公开 SDK 与宿主共享 React/Radix。BPM 面板、打拍窗口与锚点算法归插件；音频分析/播放时钟/延迟校准输入/频谱绘制由宿主提供。需要包含 2026-10-26 `bpm.connect/setTapMode/applyCalibration/getTapKeyLabel` 的 SDK 宿主；早期同名 0.1.0 tarball 不具备这些接口。仓库根目录 `../../vendor/` 中是本次构建所用固定副本。
 
 `pnpm install --frozen-lockfile` 后运行 `pnpm test`、`pnpm exec tsc --noEmit`、`pnpm run pack`。ZIP 位于 `dist/plugins/store/<sha256>.zip`，catalog 位于 dist；宿主按相同 ZIP 摘要锁定出厂副本。不要用 `pnpm pack` 代替 `pnpm run pack`。
 

@@ -1,12 +1,13 @@
 import { createElement } from "react";
 import type { TrustedJsActivationContextV0 } from "@amll-ttml-tool/plugin-sdk-js";
 import { Settings } from "./settings";
+import strings from "../strings/strings.json";
 
 export function activate({ host, signal }: TrustedJsActivationContextV0) {
 	host.views.registerView({
 		id: "github.auth.settings",
 		kind: "settings-view",
-		title: "GitHub",
+		title: strings.title,
 		view: () => createElement(Settings, { host, signal }),
 	});
 	host.commands.register({

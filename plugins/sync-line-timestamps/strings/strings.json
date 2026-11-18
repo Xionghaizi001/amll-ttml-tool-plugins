@@ -1,4 +1,8 @@
 {
+  "title": {
+    "default": "Sync Line Timestamps",
+    "zh-CN": "同步行时间戳"
+  },
 	"command.title": {
 		"default": "Sync Line Timestamps",
 		"cs-CZ": "Synchronizovat časové značky řádků",

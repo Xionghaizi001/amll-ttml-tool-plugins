@@ -1,0 +1,18 @@
+{
+  "title": {
+    "default": "Hot Reload Demo",
+    "zh-CN": "热重载测试插件"
+  },
+  "status": {
+    "default": "Inspect instance and document",
+    "zh-CN": "查看实例与文档"
+  },
+  "count": {
+    "default": "Count +1 (persist in KV)",
+    "zh-CN": "计数 +1（KV 保留）"
+  },
+  "delayed": {
+    "default": "Notify after 5 seconds (reload cancels it)",
+    "zh-CN": "5 秒后通知（重载应取消）"
+  }
+}

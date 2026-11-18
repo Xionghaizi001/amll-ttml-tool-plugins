@@ -9,14 +9,14 @@ importers:
   .:
     devDependencies:
       '@amll-ttml-tool/plugin-api':
-        specifier: file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz
-        version: file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))
+        specifier: file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz
+        version: file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))
       '@amll-ttml-tool/plugin-sdk-js':
-        specifier: file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz
-        version: file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz(@amll-ttml-tool/plugin-api@file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))))(react@19.2.7)(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))
+        specifier: file:../../vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz
+        version: file:../../vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz(@amll-ttml-tool/plugin-api@file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))))(react@19.2.7)(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))
       '@amll-ttml-tool/plugin-toolkit':
-        specifier: file:vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz
-        version: file:vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz(@types/node@26.6.6)(react@19.2.7)(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))
+        specifier: file:../../vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz
+        version: file:../../vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz(@amll-ttml-tool/plugin-api@file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))))(@amll-ttml-tool/plugin-sdk-js@file:../../vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz(@amll-ttml-tool/plugin-api@file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))))(react@19.2.7)(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))))(@types/node@26.6.6)
       '@radix-ui/themes':
         specifier: 3.3.0
         version: 3.3.0(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -38,8 +38,8 @@ importers:
 
 packages:
 
-  '@amll-ttml-tool/plugin-api@file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz':
-    resolution: {integrity: sha512-3ahyyUHkDQBm5S8eEnb8dfUiM+ANv/0FiMGjUXnnS9CTfVxeE8eK1CUcx5GkgAAEgGCH6suXSzZC4UtRJMoNTA==, tarball: file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz}
+  '@amll-ttml-tool/plugin-api@file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz':
+    resolution: {integrity: sha512-haMkKVLtFklfRNH7NdnLHVXsBuNWHImcV5dpxTtmwnrAjoyYXqrkdhV5M7oQQEJHKYCgKa899p/4M1i9cLZJtw==, tarball: file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz}
     version: 0.1.0
     peerDependencies:
       vitest: ^4.0.0
@@ -47,8 +47,8 @@ packages:
       vitest:
         optional: true
 
-  '@amll-ttml-tool/plugin-sdk-js@file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz':
-    resolution: {integrity: sha512-sC4X/MMbmxrLcJ0uDbsAP5RFoT4zRFnjZq+89WSlxOQLlWdBzWHLpvL+pBR2k1P3VBx5Ik/ENYFudIHMJuQtAQ==, tarball: file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz}
+  '@amll-ttml-tool/plugin-sdk-js@file:../../vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz':
+    resolution: {integrity: sha512-wjc5nCM5WGp6MLVlxjHVL5LnyxdL1ZujwD8yW3wZc223dnuYy4dnBJ1atdOGulywehycKd4CrRC+UVUqkKnYeA==, tarball: file:../../vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz}
     version: 0.1.0
     peerDependencies:
       '@amll-ttml-tool/plugin-api': ^0.1.0
@@ -60,10 +60,13 @@ packages:
       vitest:
         optional: true
 
-  '@amll-ttml-tool/plugin-toolkit@file:vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz':
-    resolution: {integrity: sha512-155OoXEEkkLffpjzx6kQNtidgoH5Dt5b7bk5TEh2MpSnbtsA5mGJoYC+dEx7MKNBnbCfceO/jEWNec1s/yIozQ==, tarball: file:vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz}
+  '@amll-ttml-tool/plugin-toolkit@file:../../vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz':
+    resolution: {integrity: sha512-8kS0D3E7gwo83gNPIcXbjIEfICSZsk+ImburWaFbCP7O2DBNJHtSPTxeUO7APs/OoFIQdQtN1dlYq1LLIoAqMA==, tarball: file:../../vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz}
     version: 0.1.0
     hasBin: true
+    peerDependencies:
+      '@amll-ttml-tool/plugin-api': ^0.1.0
+      '@amll-ttml-tool/plugin-sdk-js': ^0.1.0
 
   '@floating-ui/core@1.8.0':
     resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
@@ -1432,23 +1435,23 @@ packages:
 
 snapshots:
 
-  '@amll-ttml-tool/plugin-api@file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))':
+  '@amll-ttml-tool/plugin-api@file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))':
     dependencies:
       semver: 7.8.6
     optionalDependencies:
       vitest: 4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))
 
-  '@amll-ttml-tool/plugin-sdk-js@file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz(@amll-ttml-tool/plugin-api@file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))))(react@19.2.7)(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))':
+  '@amll-ttml-tool/plugin-sdk-js@file:../../vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz(@amll-ttml-tool/plugin-api@file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))))(react@19.2.7)(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))':
     dependencies:
-      '@amll-ttml-tool/plugin-api': file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))
+      '@amll-ttml-tool/plugin-api': file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))
     optionalDependencies:
       react: 19.2.7
       vitest: 4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))
 
-  '@amll-ttml-tool/plugin-toolkit@file:vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz(@types/node@26.6.6)(react@19.2.7)(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))':
+  '@amll-ttml-tool/plugin-toolkit@file:../../vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz(@amll-ttml-tool/plugin-api@file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))))(@amll-ttml-tool/plugin-sdk-js@file:../../vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz(@amll-ttml-tool/plugin-api@file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))))(react@19.2.7)(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))))(@types/node@26.6.6)':
     dependencies:
-      '@amll-ttml-tool/plugin-api': file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))
-      '@amll-ttml-tool/plugin-sdk-js': file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz(@amll-ttml-tool/plugin-api@file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))))(react@19.2.7)(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))
+      '@amll-ttml-tool/plugin-api': file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))
+      '@amll-ttml-tool/plugin-sdk-js': file:../../vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz(@amll-ttml-tool/plugin-api@file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6))))(react@19.2.7)(vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)))
       fflate: 0.8.3
       typescript: 7.0.2
       vite: 8.3.7(@types/node@26.6.6)
@@ -1458,14 +1461,12 @@ snapshots:
       - esbuild
       - jiti
       - less
-      - react
       - sass
       - sass-embedded
       - stylus
       - sugarss
       - terser
       - tsx
-      - vitest
       - yaml
 
   '@floating-ui/core@1.8.0':

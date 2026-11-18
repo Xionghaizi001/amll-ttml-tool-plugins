@@ -23,7 +23,7 @@ AMLL TTML Tool 插件源码总仓库。每个 `plugins/<名称>/` 都是独立�
 | [time-shift](plugins/time-shift) | 时间平移 |
 | [word-tools](plugins/word-tools) | 词级工具 |
 
-toolkit 和 KRL 不包含在本仓库。插件通过各自 `vendor/` 中固定版本的工具包、API 和 SDK 构建，不依赖宿主或相邻仓库源码。商店服务独立部署，不包含在本仓库。
+toolkit 和 KRL 不包含在本仓库。所有插件通过仓库根目录 `vendor/` 中同一份固定版本的工具包、API 和 SDK 构建，避免每个插件重复提交 tarball。商店服务独立部署，不包含在本仓库。
 
 调用 `host.ui.notify` 的插件必须在 `manifest.json` 或 `definePlugin()` 中声明 `"ui.notify"` 权限；测试中的 `MockTrustedJsHost` 也应传入相同的 `capabilities`。未声明的通知会被新版宿主丢弃，开发模式会弹框提醒。已授权的通知由通知中心统一展示，并遵循用户的显示方式及来源开关设置。
 
@@ -41,6 +41,8 @@ pnpm run pack
 也可以留在根目录使用 `pnpm --dir plugins/time-shift run pack`。无需根目录安装，也不使用 pnpm workspace。两个示例插件还支持 `pnpm dev`。
 
 `dist/module/` 用于宿主开发加载；`dist/plugins/store/<sha256>.zip` 是安装包，`dist/plugins/catalog.json` 是对应目录信息。`node_modules/`、`dist/` 和本地日志不提交。
+
+插件目录依赖根目录共享包，因此从本仓库开发时应在插件目录运行安装命令；不再复制或移动插件自己的 `vendor/` 文件。
 
 目前 segmentation 没有自动测试套件，CI 对它执行安装、构建和打包校验；其余插件执行各自的 `pnpm test`。
 

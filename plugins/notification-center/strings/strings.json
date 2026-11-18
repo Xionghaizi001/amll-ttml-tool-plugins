@@ -1,0 +1,66 @@
+{
+  "title": {
+    "default": "Notifications",
+    "zh-CN": "通知中心"
+  },
+  "sources": {
+    "default": "Managed sources",
+    "zh-CN": "受管来源"
+  },
+  "sourcesDescription": {
+    "default": "Disabled sources are hidden from both popups and the notification center.",
+    "zh-CN": "关闭来源后，该来源的通知在弹出式和通知中心中均不展示。"
+  },
+  "showSource": {
+    "default": "Show notifications from this source",
+    "zh-CN": "展示此来源的通知"
+  },
+  "applicationDescription": {
+    "default": "Notifications sent by the application",
+    "zh-CN": "应用本身发送的通知"
+  },
+  "empty": {
+    "default": "No notifications",
+    "zh-CN": "暂无通知"
+  },
+  "clear": {
+    "default": "Clear all",
+    "zh-CN": "全部清除"
+  },
+  "settings": {
+    "default": "Notification settings",
+    "zh-CN": "通知设置"
+  },
+  "close": {
+    "default": "Close",
+    "zh-CN": "关闭"
+  },
+  "dismiss": {
+    "default": "Dismiss",
+    "zh-CN": "忽略"
+  },
+  "view": {
+    "default": "View",
+    "zh-CN": "查看"
+  },
+  "mode": {
+    "default": "Notification display",
+    "zh-CN": "通知显示方式"
+  },
+  "toast": {
+    "default": "Popups (default)",
+    "zh-CN": "弹出式通知（默认）"
+  },
+  "center": {
+    "default": "Notification center",
+    "zh-CN": "通知中心"
+  },
+  "saveError": {
+    "default": "Could not save notification settings. Please retry.",
+    "zh-CN": "保存通知设置失败，请重试。"
+  },
+  "description": {
+    "default": "Show one-time popups or collect notifications in the notification center. Keeps up to 100 notifications for this session.",
+    "zh-CN": "默认使用一次性弹出通知，也可改为仅收纳到通知中心。通知记录在本次会话内保留，最多 100 条。"
+  }
+}

@@ -1,4 +1,8 @@
 {
+  "title": {
+    "default": "Word Tools",
+    "zh-CN": "单词工具"
+  },
 	"split": { "default": "Split word…", "zh-CN": "拆分单词…" },
 	"replace": { "default": "Replace word…", "zh-CN": "替换单词…" },
 	"smooth": { "default": "Smooth Timeline...", "zh-CN": "平滑时间轴..." },

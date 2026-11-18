@@ -8,7 +8,7 @@ pnpm test
 pnpm run pack
 ```
 
-安装包位于 `dist/plugins/store/<sha256>.zip`，静态目录信息在 `dist/plugins/catalog.json`。图标从 GitHub 官方下载，原始文件及来源见 `assets/`，PNG 字节嵌入 manifest.icon 和设置页，不依赖远程图片。API/SDK/toolkit 均锁定于 vendor，不依赖相邻源码。
+安装包位于 `dist/plugins/store/<sha256>.zip`，静态目录信息在 `dist/plugins/catalog.json`。图标从 GitHub 官方下载，原始文件及来源见 `assets/`，PNG 字节嵌入 manifest.icon 和设置页，不依赖远程图片。API/SDK/toolkit 均锁定于仓库根目录 `../../vendor/`，不依赖相邻源码。
 
 ## 登录与存储
 

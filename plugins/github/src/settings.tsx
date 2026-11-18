@@ -22,9 +22,10 @@ function statusTone(identity: GithubIdentityV0 | null) {
 }
 
 export function Settings({ host, signal }: { host: TrustedJsHostV0; signal: AbortSignal }) {
+	const t = host.i18n.t;
 	const [token, setToken] = useState("");
 	const [identity, setIdentity] = useState<GithubIdentityV0 | null>(null);
-	const [message, setMessage] = useState("正在检查登录状态…");
+	const [message, setMessage] = useState(() => t("statusChecking"));
 	const [busy, setBusy] = useState(true);
 
 	const refresh = useCallback(async () => {
@@ -36,7 +37,7 @@ export function Settings({ host, signal }: { host: TrustedJsHostV0; signal: Abor
 				setMessage(describeIdentity(result));
 			}
 		} catch {
-			if (!signal.aborted) setMessage("无法读取登录状态");
+			if (!signal.aborted) setMessage(t("readFailed"));
 		} finally {
 			if (!signal.aborted) setBusy(false);
 		}
@@ -53,7 +54,7 @@ export function Settings({ host, signal }: { host: TrustedJsHostV0; signal: Abor
 				setMessage(describeIdentity(result));
 			}
 		} catch {
-			if (!signal.aborted) setMessage("操作失败，无法读写本地凭据。请重试。");
+			if (!signal.aborted) setMessage(t("operationFailed"));
 		} finally {
 			setToken("");
 			if (!signal.aborted) setBusy(false);
@@ -67,10 +68,10 @@ export function Settings({ host, signal }: { host: TrustedJsHostV0; signal: Abor
 			<header className="github-settings-header">
 				<div className="github-settings-mark"><img src={githubIcon} width={44} height={44} alt="" /></div>
 				<Box style={{ minWidth: 0, flex: 1 }}>
-					<Text size="2" color="gray">账户与访问</Text>
+					<Text size="2" color="gray">{t("account")}</Text>
 					<Heading size="7" mt="1">GitHub</Heading>
 					<Text as="p" size="2" color="gray" mt="2" style={{ lineHeight: 1.7 }}>
-						登录后，歌词提交和审阅插件可以代表你的 GitHub 账号发送请求。
+						{t("loginHint")}
 					</Text>
 				</Box>
 			</header>
@@ -80,11 +81,11 @@ export function Settings({ host, signal }: { host: TrustedJsHostV0; signal: Abor
 					<Flex align="center" gap="3">
 						<div className="github-card-icon" aria-hidden="true"><span aria-hidden="true">●</span></div>
 						<Box>
-							<Text size="1" color="gray">当前账户</Text>
-							<Heading as="h2" size="4" mt="1">{loggedIn ? identity.profile.login : "未连接 GitHub"}</Heading>
+							<Text size="1" color="gray">{t("currentAccount")}</Text>
+							<Heading as="h2" size="4" mt="1">{loggedIn ? identity.profile.login : t("notConnected")}</Heading>
 						</Box>
 					</Flex>
-					<Badge color={statusTone(identity)} variant="soft" size="2">{busy ? "检查中…" : loggedIn ? "已连接" : "未连接"}</Badge>
+					<Badge color={statusTone(identity)} variant="soft" size="2">{busy ? t("checking") : loggedIn ? t("connected") : t("notConnected")}</Badge>
 				</Flex>
 				<Separator size="4" my="4" />
 				<Flex align="start" gap="2">
@@ -93,18 +94,18 @@ export function Settings({ host, signal }: { host: TrustedJsHostV0; signal: Abor
 				</Flex>
 				{loggedIn && <Text as="p" size="1" color="gray" mt="2">账号 ID：{identity.profile.id}</Text>}
 				<Flex gap="2" mt="4" wrap="wrap">
-					<Button variant="soft" disabled={busy} onClick={() => void refresh()}>刷新身份</Button>
-					{loggedIn && <Button variant="soft" color="red" disabled={busy} onClick={() => void run(async () => { host.github.logout(); return { status: "missing-token" }; })}>退出并删除 PAT</Button>}
+					<Button variant="soft" disabled={busy} onClick={() => void refresh()}>{t("refresh")}</Button>
+					{loggedIn && <Button variant="soft" color="red" disabled={busy} onClick={() => void run(async () => { host.github.logout(); return { status: "missing-token" }; })}>{t("logout")}</Button>}
 				</Flex>
 			</Card>
 
 			<Card size="3">
 				<Flex align="center" gap="3" mb="2">
 					<div className="github-card-icon" aria-hidden="true"><span aria-hidden="true">◆</span></div>
-					<Heading as="h2" size="4">Personal Access Token</Heading>
+					<Heading as="h2" size="4">{t("pat")}</Heading>
 				</Flex>
 				<Text as="p" size="2" color="gray" mb="4" style={{ lineHeight: 1.7 }}>
-					使用 fine-grained PAT 或 classic PAT。验证成功后才会替换当前凭据。
+					{t("patHint")}
 				</Text>
 				<form onSubmit={(event) => { event.preventDefault(); if (!busy && token.trim()) void run(() => host.github.authenticate(token)); }}>
 					<Flex direction="column" gap="3">
@@ -112,14 +113,14 @@ export function Settings({ host, signal }: { host: TrustedJsHostV0; signal: Abor
 						<TextField.Root id="github-pat" type="password" autoComplete="off" spellCheck={false} value={token} onChange={(event) => setToken(event.target.value)} disabled={busy} placeholder="github_pat_… / ghp_…" />
 						<Flex align="center" justify="between" gap="3" wrap="wrap">
 							<Link href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer" size="2">在 GitHub 创建 PAT ↗</Link>
-							<Button type="submit" disabled={busy || !token.trim()}><span aria-hidden="true">↥</span>验证并保存</Button>
+							<Button type="submit" disabled={busy || !token.trim()}><span aria-hidden="true">↥</span>{t("verify")}</Button>
 						</Flex>
 					</Flex>
 				</form>
 			</Card>
 
 			<Box className="github-security-note">
-				<Flex align="start" gap="2"><span className="github-muted" aria-hidden="true">!</span><Text size="2">PAT 由宿主保存在本机 localStorage（未加密），不会写入插件数据或歌词文件。插件只获得当前账号身份和 GitHub API 操作结果。</Text></Flex>
+				<Flex align="start" gap="2"><span className="github-muted" aria-hidden="true">!</span><Text size="2">{t("security")}</Text></Flex>
 			</Box>
 		</div>
 	);

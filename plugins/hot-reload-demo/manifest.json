@@ -1,0 +1,18 @@
+{
+  "id": "example.hot-reload-demo",
+  "name": "热重载测试插件",
+  "version": "0.1.1",
+  "apiVersion": 0,
+  "kind": "function",
+  "runtime": "trusted-js",
+  "entry": "index.js",
+  "capabilities": [
+    "ui.notify"
+  ],
+  "description": "手工检查热重载、KV 保留、旧任务取消及失败回退。",
+  "contributes": {
+    "strings": [
+      "strings/strings.json"
+    ]
+  }
+}

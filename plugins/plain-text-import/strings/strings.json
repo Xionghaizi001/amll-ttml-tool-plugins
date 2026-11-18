@@ -1,4 +1,8 @@
 {
+  "title": {
+    "default": "Plain Text Import",
+    "zh-CN": "纯文本导入"
+  },
 	"command.title": {
 		"default": "Import from plain text…",
 		"cs-CZ": "Importovat z prostého textu…",

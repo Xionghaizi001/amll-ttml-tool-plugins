@@ -36,40 +36,25 @@ const colors = {
 } as const;
 
 function labels(host: TrustedJsHostV0) {
-	const zh = host.i18n.locale.startsWith("zh");
-	return zh
-		? {
-				title: "通知中心",
-				sources: "受管来源", sourcesDescription: "关闭来源后，该来源的通知在弹出式和通知中心中均不展示。", showSource: "展示此来源的通知", applicationDescription: "应用本身发送的通知",
-				empty: "暂无通知",
-				clear: "全部清除",
-				settings: "通知设置",
-				close: "关闭",
-				dismiss: "忽略",
-				view: "查看",
-				mode: "通知显示方式",
-				toast: "弹出式通知（默认）",
-				center: "通知中心",
-				saveError: "保存通知设置失败，请重试。",
-				description:
-					"默认使用一次性弹出通知，也可改为仅收纳到通知中心。通知记录在本次会话内保留，最多 100 条。",
-		  }
-		: {
-				title: "Notifications",
-				sources: "Managed sources", sourcesDescription: "Disabled sources are hidden from both popups and the notification center.", showSource: "Show notifications from this source", applicationDescription: "Notifications sent by the application",
-				empty: "No notifications",
-				clear: "Clear all",
-				settings: "Notification settings",
-				close: "Close",
-				dismiss: "Dismiss",
-				view: "View",
-				mode: "Notification display",
-				toast: "Popups (default)",
-				center: "Notification center",
-				saveError: "Could not save notification settings. Please retry.",
-				description:
-					"Show one-time popups or collect notifications in the notification center. Keeps up to 100 notifications for this session.",
-		  };
+	const t = host.i18n.t;
+	return {
+		title: t("title"),
+		sources: t("sources"),
+		sourcesDescription: t("sourcesDescription"),
+		showSource: t("showSource"),
+		applicationDescription: t("applicationDescription"),
+		empty: t("empty"),
+		clear: t("clear"),
+		settings: t("settings"),
+		close: t("close"),
+		dismiss: t("dismiss"),
+		view: t("view"),
+		mode: t("mode"),
+		toast: t("toast"),
+		center: t("center"),
+		saveError: t("saveError"),
+		description: t("description"),
+	};
 }
 
 export function NotificationCenter({
@@ -81,9 +66,14 @@ export function NotificationCenter({
 }) {
 	const { open, items, mode } = useSyncExternalStore(
 		model.subscribe,
-		model.getSnapshot
+		model.getSnapshot,
 	);
 	const text = labels(host);
+	const sourceNames = new Map(
+		host.notificationCenter
+			.getSources()
+			.map((source) => [source.id, source.name]),
+	);
 	const unread = items.filter((item) => !item.read).length;
 	if (mode === "toast") return null;
 	return (
@@ -177,7 +167,7 @@ export function NotificationCenter({
 									>
 										{item.source && (
 											<Text size="1" color="gray">
-												{item.source}
+												{sourceNames.get(item.source) ?? item.source}
 											</Text>
 										)}
 										<div
@@ -201,7 +191,7 @@ export function NotificationCenter({
 										)}
 										<Text size="1" color="gray">
 											{new Date(item.createdAt).toLocaleString(
-												host.i18n.locale
+												host.i18n.locale,
 											)}
 										</Text>
 										{item.onClick && (
@@ -245,10 +235,17 @@ export function NotificationSettings({
 	host: TrustedJsHostV0;
 	signal: AbortSignal;
 }) {
-	const { mode, mutedSources } = useSyncExternalStore(model.subscribe, model.getSnapshot);
-	const [sources, setSources] = useState(() => host.notificationCenter.getSources());
+	const { mode, mutedSources } = useSyncExternalStore(
+		model.subscribe,
+		model.getSnapshot,
+	);
+	const [sources, setSources] = useState(() =>
+		host.notificationCenter.getSources(),
+	);
 	useEffect(() => {
-		const subscription = host.notificationCenter.onSourcesChanged(() => setSources(host.notificationCenter.getSources()));
+		const subscription = host.notificationCenter.onSourcesChanged(() =>
+			setSources(host.notificationCenter.getSources()),
+		);
 		return () => subscription.dispose();
 	}, [host]);
 	const [busy, setBusy] = useState(false);
@@ -268,7 +265,9 @@ export function NotificationSettings({
 		}
 	};
 	const toggleSource = async (id: string, enabled: boolean) => {
-		const next = enabled ? mutedSources.filter((source) => source !== id) : [...mutedSources, id];
+		const next = enabled
+			? mutedSources.filter((source) => source !== id)
+			: [...mutedSources, id];
 		setBusy(true);
 		setError("");
 		try {
@@ -305,16 +304,59 @@ export function NotificationSettings({
 			</Card>
 			<Flex direction="column" gap="3">
 				<Heading size="4">{text.sources}</Heading>
-				<Text size="2" color="gray">{text.sourcesDescription}</Text>
-				<Box style={{ background: "var(--gray-a3)", borderRadius: "var(--radius-3)", overflow: "hidden" }}>
+				<Text size="2" color="gray">
+					{text.sourcesDescription}
+				</Text>
+				<Box
+					style={{
+						background: "var(--gray-a3)",
+						borderRadius: "var(--radius-3)",
+						overflow: "hidden",
+					}}
+				>
 					{sources.map((source, index) => (
-						<Flex key={source.id} align="center" style={{ borderTop: index ? "1px solid var(--gray-a5)" : undefined }}>
-							<Flex direction="column" gap="1" style={{ flex: 1, minWidth: 0, padding: "16px 20px", overflowWrap: "anywhere" }}>
-								<Text size="2" weight="medium">{source.name}</Text>
-								<Text size="2" color="gray">{source.id === "$app" ? text.applicationDescription : source.id}</Text>
+						<Flex
+							key={source.id}
+							align="center"
+							style={{
+								borderTop: index ? "1px solid var(--gray-a5)" : undefined,
+							}}
+						>
+							<Flex
+								direction="column"
+								gap="1"
+								style={{
+									flex: 1,
+									minWidth: 0,
+									padding: "16px 20px",
+									overflowWrap: "anywhere",
+								}}
+							>
+								<Text size="2" weight="medium">
+									{source.name}
+								</Text>
+								{source.id === "$app" && (
+									<Text size="2" color="gray">
+										{text.applicationDescription}
+									</Text>
+								)}
 							</Flex>
-							<Flex align="center" px="4" style={{ borderLeft: "1px solid var(--gray-a6)", flexShrink: 0 }}>
-								<Switch aria-label={`${text.showSource} · ${source.name}`} checked={!mutedSources.includes(source.id)} disabled={busy} onCheckedChange={(enabled) => void toggleSource(source.id, enabled)} />
+							<Flex
+								align="center"
+								px="4"
+								style={{
+									borderLeft: "1px solid var(--gray-a6)",
+									flexShrink: 0,
+								}}
+							>
+								<Switch
+									aria-label={`${text.showSource} · ${source.name}`}
+									checked={!mutedSources.includes(source.id)}
+									disabled={busy}
+									onCheckedChange={(enabled) =>
+										void toggleSource(source.id, enabled)
+									}
+								/>
 							</Flex>
 						</Flex>
 					))}

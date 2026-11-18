@@ -1,4 +1,8 @@
 {
+  "title": {
+    "default": "LRCLIB Import",
+    "zh-CN": "LRCLIB 导入"
+  },
   "changed": {
     "default": "The document changed. Please import again.",
     "zh-CN": "文档已发生变化，请重新导入。"

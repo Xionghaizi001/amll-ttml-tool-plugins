@@ -10,4 +10,4 @@ pnpm test
 pnpm run pack
 ```
 
-Node 24+。API、SDK 与工具链使用 `vendor/` 中的固定 tarball，需包含 `project.importDocument` 与 dialog-view `size` 的 SDK；`@radix-ui/themes` 3.3.0、React 19.2.7 仅作开发依赖，运行时由宿主 import map 提供。文案位于 `strings/strings.json`（由宿主原有 11 种语言迁入）。`dist/plugins/store/<sha256>.zip` 即宿主 `factory-plugins.lock.json` 锁定的出厂副本。旧宿主对话框的 localStorage 选项不迁移。远端仓库与静态商店尚未配置。
+Node 24+。API、SDK 与工具链使用仓库根目录 `../../vendor/` 中的固定 tarball，需包含 `project.importDocument` 与 dialog-view `size` 的 SDK；`@radix-ui/themes` 3.3.0、React 19.2.7 仅作开发依赖，运行时由宿主 import map 提供。文案位于 `strings/strings.json`（由宿主原有 11 种语言迁入）。`dist/plugins/store/<sha256>.zip` 即宿主 `factory-plugins.lock.json` 锁定的出厂副本。旧宿主对话框的 localStorage 选项不迁移。远端仓库与静态商店尚未配置。

@@ -1,0 +1,22 @@
+{
+  "source.title": {
+    "default": "Time Shift",
+    "zh-CN": "时间平移"
+  },
+  "title": {
+    "default": "Shift timing…",
+    "zh-CN": "平移时间…"
+  },
+  "failed": {
+    "default": "Lyric timing was not shifted",
+    "zh-CN": "歌词时间未平移"
+  },
+  "success": {
+    "default": "Lyric timing shifted",
+    "zh-CN": "歌词时间已平移"
+  },
+  "updated": {
+    "default": "{count} line(s) updated",
+    "zh-CN": "已更新 {count} 行"
+  }
+}

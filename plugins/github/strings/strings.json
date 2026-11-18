@@ -1,0 +1,66 @@
+{
+  "title": {
+    "default": "GitHub",
+    "zh-CN": "GitHub"
+  },
+  "account": {
+    "default": "Account and access",
+    "zh-CN": "账户与访问"
+  },
+  "loginHint": {
+    "default": "Sign in to let lyric submission and review plugins act on your GitHub account.",
+    "zh-CN": "登录后，歌词提交和审阅插件可以代表你的 GitHub 账号发送请求。"
+  },
+  "currentAccount": {
+    "default": "Current account",
+    "zh-CN": "当前账户"
+  },
+  "notConnected": {
+    "default": "Not connected to GitHub",
+    "zh-CN": "未连接 GitHub"
+  },
+  "checking": {
+    "default": "Checking…",
+    "zh-CN": "检查中…"
+  },
+  "connected": {
+    "default": "Connected",
+    "zh-CN": "已连接"
+  },
+  "refresh": {
+    "default": "Refresh identity",
+    "zh-CN": "刷新身份"
+  },
+  "logout": {
+    "default": "Sign out and delete PAT",
+    "zh-CN": "退出并删除 PAT"
+  },
+  "pat": {
+    "default": "Personal Access Token",
+    "zh-CN": "Personal Access Token"
+  },
+  "patHint": {
+    "default": "Use a fine-grained or classic PAT. The current credential is replaced only after validation.",
+    "zh-CN": "使用 fine-grained PAT 或 classic PAT。验证成功后才会替换当前凭据。"
+  },
+  "verify": {
+    "default": "Verify and save",
+    "zh-CN": "验证并保存"
+  },
+  "security": {
+    "default": "The PAT is stored by the host in localStorage (unencrypted). It is not written to plugin data or lyric files.",
+    "zh-CN": "PAT 由宿主保存在本机 localStorage（未加密），不会写入插件数据或歌词文件。"
+  },
+  "statusChecking": {
+    "default": "Checking sign-in status…",
+    "zh-CN": "正在检查登录状态…"
+  },
+  "readFailed": {
+    "default": "Could not read sign-in status",
+    "zh-CN": "无法读取登录状态"
+  },
+  "operationFailed": {
+    "default": "Could not read or write local credentials. Please try again.",
+    "zh-CN": "操作失败，无法读写本地凭据。请重试。"
+  }
+}

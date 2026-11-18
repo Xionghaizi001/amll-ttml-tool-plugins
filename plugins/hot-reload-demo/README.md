@@ -10,7 +10,7 @@
 pnpm dev
 ```
 
-首次运行前执行 `pnpm install --frozen-lockfile`。脚本使用 vendor 中固定版本的工具包，无需相邻的 toolkit 源码；宿主需要支持插件开发模式。
+首次运行前执行 `pnpm install --frozen-lockfile`。脚本使用仓库根目录 `../../vendor/` 中固定版本的工具包，无需相邻的 toolkit 源码；宿主需要支持插件开发模式。
 
 在宿主“设置 → 插件 → 开发模式”选择 **本文件夹下的 dist/module**，确认开发授权并保持热重载开启。可关闭设置页继续操作。使用支持目录选择的 Chrome / Edge；刷新页面后需重新选择。
 

@@ -7,5 +7,10 @@
   "runtime": "trusted-js",
   "entry": "index.js",
   "capabilities": [],
-  "description": "Import and export LRC, ESLyRiC, QRC, YRC and Lyricify Syllable lyrics"
+  "description": "Import and export LRC, ESLyRiC, QRC, YRC and Lyricify Syllable lyrics",
+  "contributes": {
+    "strings": [
+      "strings/strings.json"
+    ]
+  }
 }

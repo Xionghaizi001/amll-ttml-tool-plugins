@@ -6,6 +6,13 @@
   "kind": "function",
   "runtime": "trusted-js",
   "entry": "index.js",
-  "capabilities": ["ui.notify"],
-  "description": "Shift lyric line and word timing by a fixed offset"
+  "capabilities": [
+    "ui.notify"
+  ],
+  "description": "Shift lyric line and word timing by a fixed offset",
+  "contributes": {
+    "strings": [
+      "strings/strings.json"
+    ]
+  }
 }

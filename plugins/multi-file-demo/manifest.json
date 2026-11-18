@@ -1,0 +1,18 @@
+{
+  "id": "example.multi-file-hot-reload-demo",
+  "name": "多文件热重载示例",
+  "version": "0.1.1",
+  "apiVersion": 0,
+  "kind": "function",
+  "runtime": "trusted-js",
+  "entry": "index.js",
+  "capabilities": [
+    "ui.notify"
+  ],
+  "description": "验证多文件 trusted-js 项目的构建、监听和插件级热重载。",
+  "contributes": {
+    "strings": [
+      "strings/strings.json"
+    ]
+  }
+}

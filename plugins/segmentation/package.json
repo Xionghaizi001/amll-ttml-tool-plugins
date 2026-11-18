@@ -3,11 +3,19 @@
   "version": "1.1.1",
   "private": true,
   "type": "module",
-  "scripts": {"build":"amll-plugin build", "test":"amll-plugin test", "pack":"amll-plugin pack"},
+  "scripts": {
+    "build": "amll-plugin build",
+    "test": "amll-plugin test",
+    "pack": "amll-plugin pack"
+  },
   "devDependencies": {
-    "@amll-ttml-tool/plugin-toolkit":"file:vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz",
-    "@amll-ttml-tool/plugin-api":"file:vendor/amll-ttml-tool-plugin-api-0.1.0.tgz",
-    "@amll-ttml-tool/plugin-sdk-js":"file:vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz",
-    "@radix-ui/themes":"3.3.0", "@fluentui/react-icons":"2.0.333", "react":"19.2.7", "react-dom":"19.2.7", "@types/react":"^19.2.3"
+    "@amll-ttml-tool/plugin-toolkit": "file:../../vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz",
+    "@amll-ttml-tool/plugin-api": "file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz",
+    "@amll-ttml-tool/plugin-sdk-js": "file:../../vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz",
+    "@radix-ui/themes": "3.3.0",
+    "@fluentui/react-icons": "2.0.333",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "@types/react": "^19.2.3"
   }
 }

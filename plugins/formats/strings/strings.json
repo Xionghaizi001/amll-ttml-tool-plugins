@@ -1,0 +1,26 @@
+{
+  "title": {
+    "default": "Lyric Formats",
+    "zh-CN": "歌词格式"
+  },
+  "format.lrc": {
+    "default": "LyRiC",
+    "zh-CN": "LyRiC"
+  },
+  "format.eslrc": {
+    "default": "ESLyRiC",
+    "zh-CN": "ESLyRiC"
+  },
+  "format.qrc": {
+    "default": "QRC",
+    "zh-CN": "QRC"
+  },
+  "format.yrc": {
+    "default": "YRC",
+    "zh-CN": "YRC"
+  },
+  "format.lys": {
+    "default": "Lyricify Syllable",
+    "zh-CN": "Lyricify Syllable"
+  }
+}

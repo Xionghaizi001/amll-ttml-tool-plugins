@@ -1,4 +1,8 @@
 {
+  "title": {
+    "default": "Metadata Editor",
+    "zh-CN": "元数据编辑器"
+  },
   "metadataDialog.openLink": {
     "cs-CZ": "Otevřít odkaz",
     "da-DK": "Åbn link",

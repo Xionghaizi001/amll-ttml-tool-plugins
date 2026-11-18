@@ -1,4 +1,8 @@
 {
+  "title": {
+    "default": "Metronome",
+    "zh-CN": "节拍器"
+  },
   "sidebar.bpm.analyzing": {
     "default": "Analyzing",
     "zh-CN": "正在分析",
