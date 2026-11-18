@@ -10,7 +10,7 @@
     "network.http",
     "storage.kv"
   ],
-  "networkDomains": ["api.github.com"],
+  "networkDomains": ["lrclib.net"],
   "description": "Search, preview and import lyrics from LRCLIB",
   "contributes": {
     "strings": [
