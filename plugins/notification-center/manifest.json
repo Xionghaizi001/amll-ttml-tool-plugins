@@ -1,0 +1,11 @@
+{
+  "id": "builtin.notification-center",
+  "name": "通知中心",
+  "version": "1.0.0",
+  "apiVersion": 0,
+  "kind": "function",
+  "runtime": "trusted-js",
+  "entry": "index.js",
+  "capabilities": ["storage.kv"],
+  "description": "统一收纳应用与已申请通知权限的插件通知，可在弹出通知和通知中心之间切换"
+}

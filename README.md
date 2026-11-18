@@ -13,6 +13,7 @@ AMLL TTML Tool 插件源码总仓库。每个 `plugins/<名称>/` 都是独立�
 | [linter](plugins/linter) | 实时歌词检查、离线英语词典、可配置等级（非内置） |
 | [metadata](plugins/metadata) | 元数据工具 |
 | [metronome](plugins/metronome) | 节拍器 |
+| [notification-center](plugins/notification-center) | 右上角通知中心、通知显示设置（出厂插件） |
 | [multi-file-demo](plugins/multi-file-demo) | 多文件插件示例 |
 | [outline](plugins/outline) | 歌词大纲 |
 | [plain-text-import](plugins/plain-text-import) | 纯文本导入 |
