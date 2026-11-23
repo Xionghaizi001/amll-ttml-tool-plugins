@@ -1,3 +1,3 @@
 # Shared build packages
 
-All plugins reference the fixed API, SDK and toolkit tarballs in this directory. Keeping one copy avoids committing the same packages once per plugin.
+Plugins reference versioned API, SDK and toolkit tarballs in this directory. Keeping one copy per version avoids committing the same packages once per plugin. The Lyric i18n plugin uses API and SDK 0.1.1 for localized lyric tracks.

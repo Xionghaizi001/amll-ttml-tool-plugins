@@ -1,0 +1,86 @@
+{
+  "title": {
+    "default": "Multilingual Lyrics",
+    "zh-CN": "多语言歌词"
+  },
+  "translation": {
+    "default": "Line translation",
+    "zh-CN": "逐行翻译"
+  },
+  "romanization": {
+    "default": "Line romanization",
+    "zh-CN": "逐行音译"
+  },
+  "wordRomanization": {
+    "default": "Timed romanization",
+    "zh-CN": "逐字音译"
+  },
+  "language": {
+    "default": "Language",
+    "zh-CN": "语言"
+  },
+  "choose": {
+    "default": "Choose a language",
+    "zh-CN": "选择语言"
+  },
+  "add": {
+    "default": "Add language",
+    "zh-CN": "添加语言"
+  },
+  "addPrompt": {
+    "default": "Language tag (e.g. zh-Hans, ja-Latn)",
+    "zh-CN": "语言标签（如 zh-Hans、ja-Latn）"
+  },
+  "untagged": {
+    "default": "Untagged (und)",
+    "zh-CN": "未标记（und）"
+  },
+  "batch": {
+    "default": "Import multilingual text",
+    "zh-CN": "导入多语言文本"
+  },
+  "batchHint": {
+    "default": "Put each @language: text entry below its source lyric. Paste text or drop a text file.",
+    "zh-CN": "把每条 @语言: 内容 放在对应的原歌词下方。可粘贴文本或拖入文本文件。"
+  },
+  "batchExample": {
+    "default": "Source lyric\n@en: English translation\n@ja: Japanese translation",
+    "zh-CN": "原文歌词\n@en: 英文翻译\n@ja: 日文翻译"
+  },
+  "separator": {
+    "default": "Word separator",
+    "zh-CN": "分词符"
+  },
+  "import": {
+    "default": "Append lyrics",
+    "zh-CN": "追加歌词"
+  },
+  "invalidLanguage": {
+    "default": "Enter a valid language tag.",
+    "zh-CN": "请输入有效的语言标签。"
+  },
+  "invalidBatch": {
+    "default": "Check the source lyrics and language tags near line {line}.",
+    "zh-CN": "请检查第 {line} 行附近的原文和语言标签。"
+  },
+  "unalignedWords": {
+    "default": "The stored romanization timings no longer match the lyric words.",
+    "zh-CN": "已保存的逐字音译时间与歌词词时间不匹配。"
+  },
+  "invalidWords": {
+    "default": "Timed romanization must have the same word count as its source lyric (line {line}).",
+    "zh-CN": "逐字音译与原文的词数必须匹配（第 {line} 行）。"
+  },
+  "emptyBatch": {
+    "default": "Enter at least one lyric with tagged text.",
+    "zh-CN": "请输入至少一行带语言标记的歌词。"
+  },
+  "failed": {
+    "default": "The document edit failed. {error}",
+    "zh-CN": "文档编辑失败。{error}"
+  },
+  "readFailed": {
+    "default": "Could not read the text file.",
+    "zh-CN": "无法读取文本文件。"
+  }
+}
