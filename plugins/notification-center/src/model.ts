@@ -7,6 +7,12 @@ export type NotificationEntry = TrustedJsNotificationV0 & {
 	read: boolean;
 };
 
+export const canDismiss = (notice: TrustedJsNotificationV0) =>
+	!notice.persistent || (notice.clearOnComplete === true && notice.progress === 1);
+
+export const needsCenter = (notice: TrustedJsNotificationV0) =>
+	Boolean(notice.persistent || notice.progress !== undefined || notice.actions?.length);
+
 /** Session history adapted from amll-ttml-tool-test's notifications atoms. */
 export function createNotificationModel(initialMode: unknown, mutedSources: unknown = []) {
 	let snapshot = {
@@ -19,6 +25,9 @@ export function createNotificationModel(initialMode: unknown, mutedSources: unkn
 	const listeners = new Set<() => void>();
 	const update = (patch: Partial<typeof snapshot>) => {
 		snapshot = { ...snapshot, ...patch };
+		if (snapshot.mode === "toast" && !snapshot.items.some(needsCenter)) {
+			snapshot.open = false;
+		}
 		for (const listener of listeners) listener();
 	};
 	return {
@@ -29,9 +38,22 @@ export function createNotificationModel(initialMode: unknown, mutedSources: unkn
 		},
 		receive: (notice: TrustedJsNotificationV0) => {
 			if (snapshot.mutedSources.includes(notice.source ?? "$app")) return true;
-			const entry = { ...notice, id: ++sequence, createdAt: Date.now(), read: snapshot.open };
-			update({ items: [entry, ...snapshot.items].slice(0, 100) });
-			return snapshot.mode === "center";
+			const existing = notice.key === undefined
+				? undefined
+				: snapshot.items.find((item) => item.key === notice.key);
+			const items = existing
+				? snapshot.items.map((item) => item === existing
+					? { ...notice, id: item.id, createdAt: item.createdAt, read: item.read }
+					: item)
+				: [{
+					...notice,
+					id: ++sequence,
+					createdAt: Date.now(),
+					read: snapshot.open && (snapshot.mode === "center" || needsCenter(notice)),
+				}, ...snapshot.items];
+			let ordinaryCount = 0;
+			update({ items: items.filter((item) => item.persistent || ++ordinaryCount <= 100) });
+			return snapshot.mode === "center" || needsCenter(notice);
 		},
 		setMode: (mode: NotificationMode) => update({ mode, open: false }),
 		setMutedSources: (mutedSources: string[]) => update({
@@ -40,10 +62,19 @@ export function createNotificationModel(initialMode: unknown, mutedSources: unkn
 		}),
 		setOpen: (open: boolean) => update({
 			open,
-			items: open ? snapshot.items.map((item) => ({ ...item, read: true })) : snapshot.items,
+			items: open
+				? snapshot.items.map((item) => snapshot.mode === "center" || needsCenter(item)
+					? { ...item, read: true }
+					: item)
+				: snapshot.items,
 		}),
-		remove: (id: number) => update({ items: snapshot.items.filter((item) => item.id !== id) }),
-		clear: () => update({ items: [] }),
+		remove: (id: number) => update({
+			items: snapshot.items.filter((item) => item.id !== id || !canDismiss(item)),
+		}),
+		clear: () => update({
+			items: snapshot.items.filter((item) =>
+				!canDismiss(item) || (snapshot.mode === "toast" && !needsCenter(item))),
+		}),
 	};
 }
 export type NotificationModel = ReturnType<typeof createNotificationModel>;

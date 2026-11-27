@@ -8,12 +8,19 @@ import {
 	Heading,
 	IconButton,
 	Popover,
+	Progress,
 	Select,
 	Switch,
 	Text,
 } from "@radix-ui/themes";
 import type { TrustedJsHostV0 } from "@amll-ttml-tool/plugin-sdk-js";
-import type { NotificationModel, NotificationMode } from "./model";
+import {
+	canDismiss,
+	needsCenter,
+	type NotificationEntry,
+	type NotificationModel,
+	type NotificationMode,
+} from "./model";
 
 const Bell = () => (
 	<svg
@@ -30,7 +37,7 @@ const Bell = () => (
 );
 const colors = {
 	info: "blue",
-	warning: "yellow",
+	warning: "amber",
 	error: "red",
 	success: "green",
 } as const;
@@ -49,12 +56,67 @@ function labels(host: TrustedJsHostV0) {
 		close: t("close"),
 		dismiss: t("dismiss"),
 		view: t("view"),
+		progress: t("progress"),
+		actionFailed: t("actionFailed"),
 		mode: t("mode"),
 		toast: t("toast"),
 		center: t("center"),
 		saveError: t("saveError"),
 		description: t("description"),
 	};
+}
+
+function NotificationActions({
+	item,
+	close,
+	text,
+}: {
+	item: NotificationEntry;
+	close: () => void;
+	text: ReturnType<typeof labels>;
+}) {
+	const [failed, setFailed] = useState(false);
+	return (
+		<>
+			<Flex gap="2" wrap="wrap" mt="1">
+				{item.onClick && (
+					<Button size="1" variant="soft" onClick={(event) => {
+						close();
+						item.onClick?.(event);
+					}}>
+						{text.view}
+					</Button>
+				)}
+				{item.actions?.slice(0, item.onClick ? 2 : 3).map((action, index) => {
+					const run = async () => {
+						setFailed(false);
+						try {
+							await action.run();
+						} catch {
+							setFailed(true);
+						}
+					};
+					return action.icon ? (
+						<IconButton
+							key={index}
+							size="1"
+							variant="soft"
+							aria-label={action.label}
+							title={action.label}
+							onClick={() => void run()}
+						>
+							<span aria-hidden="true">{action.icon}</span>
+						</IconButton>
+					) : (
+						<Button key={index} size="1" variant="soft" onClick={() => void run()}>
+							{action.label}
+						</Button>
+					);
+				})}
+			</Flex>
+			{failed && <Text size="1" color="red" role="alert">{text.actionFailed}</Text>}
+		</>
+	);
 }
 
 export function NotificationCenter({
@@ -64,7 +126,7 @@ export function NotificationCenter({
 	model: NotificationModel;
 	host: TrustedJsHostV0;
 }) {
-	const { open, items, mode } = useSyncExternalStore(
+	const { open, items: history, mode } = useSyncExternalStore(
 		model.subscribe,
 		model.getSnapshot,
 	);
@@ -74,8 +136,9 @@ export function NotificationCenter({
 			.getSources()
 			.map((source) => [source.id, source.name]),
 	);
+	const items = mode === "center" ? history : history.filter(needsCenter);
 	const unread = items.filter((item) => !item.read).length;
-	if (mode === "toast") return null;
+	if (mode === "toast" && !items.length) return null;
 	return (
 		<Popover.Root open={open} onOpenChange={model.setOpen}>
 			<Popover.Trigger>
@@ -100,7 +163,7 @@ export function NotificationCenter({
 								size="1"
 								variant="ghost"
 								color="gray"
-								disabled={!items.length}
+								disabled={!items.some(canDismiss)}
 								onClick={model.clear}
 							>
 								{text.clear}
@@ -163,13 +226,17 @@ export function NotificationCenter({
 									<Flex
 										direction="column"
 										gap="1"
+										flexGrow="1"
 										style={{ minWidth: 0, overflowWrap: "anywhere" }}
 									>
-										{item.source && (
-											<Text size="1" color="gray">
-												{sourceNames.get(item.source) ?? item.source}
-											</Text>
-										)}
+										<Flex align="center" gap="2" wrap="wrap">
+											<Badge size="1" color={colors[item.level]}>{host.i18n.t(`level.${item.level}`)}</Badge>
+											{item.source && (
+												<Text size="1" color="gray">
+													{sourceNames.get(item.source) ?? item.source}
+												</Text>
+											)}
+										</Flex>
 										<div
 											style={{
 												fontSize: "var(--font-size-2)",
@@ -194,20 +261,19 @@ export function NotificationCenter({
 												host.i18n.locale,
 											)}
 										</Text>
-										{item.onClick && (
-											<Button
-												size="1"
-												variant="soft"
-												onClick={(event) => {
-													model.setOpen(false);
-													item.onClick?.(event);
-												}}
-											>
-												{text.view}
-											</Button>
+										{item.progress !== undefined && (
+											<Flex align="center" gap="2" mt="1">
+												<Progress value={item.progress * 100} color={colors[item.level]} aria-label={text.progress} />
+												<Text size="1" color="gray">
+													{new Intl.NumberFormat(host.i18n.locale, { style: "percent" }).format(item.progress)}
+												</Text>
+											</Flex>
+										)}
+										{(item.onClick || Boolean(item.actions?.length)) && (
+											<NotificationActions item={item} close={() => model.setOpen(false)} text={text} />
 										)}
 									</Flex>
-									<IconButton
+									{canDismiss(item) && <IconButton
 										size="1"
 										variant="ghost"
 										color="gray"
@@ -215,7 +281,7 @@ export function NotificationCenter({
 										onClick={() => model.remove(item.id)}
 									>
 										×
-									</IconButton>
+									</IconButton>}
 								</Flex>
 							</Card>
 						))}

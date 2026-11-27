@@ -43,6 +43,30 @@
     "default": "View",
     "zh-CN": "查看"
   },
+  "level.info": {
+    "default": "Information",
+    "zh-CN": "信息"
+  },
+  "level.warning": {
+    "default": "Warning",
+    "zh-CN": "警告"
+  },
+  "level.error": {
+    "default": "Error",
+    "zh-CN": "错误"
+  },
+  "level.success": {
+    "default": "Success",
+    "zh-CN": "成功"
+  },
+  "progress": {
+    "default": "Progress",
+    "zh-CN": "进度"
+  },
+  "actionFailed": {
+    "default": "Could not run notification action.",
+    "zh-CN": "无法执行此通知操作。"
+  },
   "mode": {
     "default": "Notification display",
     "zh-CN": "通知显示方式"
@@ -60,7 +84,7 @@
     "zh-CN": "保存通知设置失败，请重试。"
   },
   "description": {
-    "default": "Show one-time popups or collect notifications in the notification center. Keeps up to 100 notifications for this session.",
-    "zh-CN": "默认使用一次性弹出通知，也可改为仅收纳到通知中心。通知记录在本次会话内保留，最多 100 条。"
+    "default": "Show one-time popups or collect all notifications in the notification center. Notifications with actions, progress, or persistent status always appear in the center.",
+    "zh-CN": "普通通知可设为一次性弹出或收纳至通知中心。带按钮、进度或常驻属性的通知始终显示在通知中心。"
   }
 }

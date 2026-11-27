@@ -1,6 +1,6 @@
 {
   "name": "amll-ttml-tool-plugin-notification-center",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,8 +10,8 @@
     "serve": "amll-plugin serve"
   },
   "devDependencies": {
-    "@amll-ttml-tool/plugin-api": "file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz",
-    "@amll-ttml-tool/plugin-sdk-js": "file:../../vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz",
+    "@amll-ttml-tool/plugin-api": "file:../../vendor/amll-ttml-tool-plugin-api-0.1.2.tgz",
+    "@amll-ttml-tool/plugin-sdk-js": "file:../../vendor/amll-ttml-tool-plugin-sdk-js-0.1.2.tgz",
     "@amll-ttml-tool/plugin-toolkit": "file:../../vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz",
     "@radix-ui/themes": "3.3.0",
     "@types/react": "^19.2.3",
