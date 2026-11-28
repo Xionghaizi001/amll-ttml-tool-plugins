@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { selectPlugins } from './select-plugins.mjs';
+import { selectPlugins } from '../scripts/select-plugins.mjs';
 
 const names = ['ruby', 'time-shift'];
 test('release and manual builds select one existing plugin', () => {
@@ -11,11 +11,24 @@ test('release and manual builds select one existing plugin', () => {
   }
   assert.throws(() => selectPlugins(names, { plugin: '../ruby' }));
 });
-test('changes select affected plugins; shared changes select all', () => {
+test('plugin changes select their directories and root documents select none', () => {
   assert.deepEqual(selectPlugins(names, { paths: ['plugins/ruby/src/plugin.ts'] }), ['ruby']);
+  assert.deepEqual(selectPlugins(names, { paths: ['README.md', 'plugins/time-shift/package.json'] }), ['time-shift']);
   assert.deepEqual(selectPlugins(names, { paths: ['plugins/ruby-other/package.json'] }), []);
   assert.deepEqual(selectPlugins(names, { paths: ['plugins/deleted/package.json'] }), []);
   assert.deepEqual(selectPlugins(names, { paths: [] }), []);
-  assert.deepEqual(selectPlugins(names, { paths: ['.github/workflows/plugins.yml'] }), names);
+  assert.deepEqual(selectPlugins(names, { paths: ['.github/workflows/plugins.yml', 'vendor/README.md'] }), []);
   assert.deepEqual(selectPlugins(names), names);
+});
+test('shared tarball changes select only their consumers', () => {
+  const lockfiles = {
+    ruby: 'specifier: file:../../vendor/toolkit-1.0.0.tgz',
+    'time-shift': "'toolkit@file:../../vendor/toolkit-2.0.0.tgz':",
+  };
+  const readLockfile = name => lockfiles[name];
+  const tarball = 'vendor/toolkit-2.0.0.tgz';
+  assert.deepEqual(selectPlugins(names, { paths: [tarball], readLockfile }), ['time-shift']);
+  assert.deepEqual(selectPlugins(names, {
+    paths: [tarball, 'plugins/ruby/package.json'], readLockfile,
+  }), names);
 });

@@ -63,7 +63,7 @@ git push origin time-shift/v1.1.2
 
 GitHub Actions 会运行该插件的测试、构建两次检查产物可复现性、核对版本和 SHA-256，然后创建同名 Release，附上以 `插件目录名-版本号` 命名的 ZIP 和 catalog。它不会升级其他插件，也不会部署或覆盖远程商店。Release 默认不标记为整个仓库的 Latest，请按插件标签查找版本。
 
-普通 push / pull request 只检查改动目录对应的插件；修改共享文件时检查全部插件。Actions 的手动运行支持输入一个插件目录名，留空检查全部；手动运行只生成构建产物，不发布 Release。根目录选择逻辑可用 `node --test scripts/select-plugins.test.mjs` 检查。
+普通 push / pull request 只构建目录有改动的插件。`vendor/` 下的共享 tarball 有改动时，也构建锁文件引用该 tarball 的插件。没有受影响的插件时跳过构建。新分支首次推送以它与默认分支的共同祖先为基准，默认分支首次推送或新分支没有共同祖先时构建全部插件。Actions 的手动运行支持输入一个插件目录名，留空构建全部，产物可在 Actions 页面下载。根目录选择逻辑可用 `node --test tests/select-plugins.test.mjs` 检查。
 
 发布到自有静态商店时，把 ZIP 和 catalog 放在同一目录。catalog 的 `entry` 是相对于 catalog 的 ZIP 文件名，宿主使用静态商店中的 catalog URL 订阅。
 

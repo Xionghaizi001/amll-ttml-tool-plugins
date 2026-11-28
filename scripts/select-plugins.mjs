@@ -1,8 +1,11 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { appendFileSync, readdirSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-export function selectPlugins(names, { tag, plugin, paths } = {}) {
+export function selectPlugins(names, {
+  tag, plugin, paths,
+  readLockfile = name => readFileSync(`plugins/${name}/pnpm-lock.yaml`, 'utf8'),
+} = {}) {
   if (tag || plugin) {
     const match = tag?.match(/^([a-z0-9-]+)\/v([^/]+)$/);
     if (tag && !match) throw new Error(`Invalid release tag: ${tag}`);
@@ -10,8 +13,15 @@ export function selectPlugins(names, { tag, plugin, paths } = {}) {
     if (!names.includes(name)) throw new Error(`Unknown plugin: ${name}`);
     return [name];
   }
-  if (!paths || paths.some(path => !path.startsWith('plugins/'))) return names;
-  return names.filter(name => paths.some(path => path.startsWith(`plugins/${name}/`)));
+  if (!paths) return names;
+  const vendorChanges = new Set(paths.filter(path => /^vendor\/[^/]+\.tgz$/.test(path)));
+  return names.filter(name => {
+    if (paths.some(path => path.startsWith(`plugins/${name}/`))) return true;
+    if (!vendorChanges.size) return false;
+    const lockfile = readLockfile(name);
+    const references = lockfile.match(/(?<=file:\.\.\/\.\.\/)vendor\/[^/\s"'(),:}]+\.tgz(?=[\s"'(),:}]|$)/g);
+    return references?.some(path => vendorChanges.has(path));
+  });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -23,11 +33,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!tag && process.env.GITHUB_EVENT_NAME !== 'workflow_dispatch') {
     let base = event.pull_request?.base.sha ?? event.before;
     const head = event.pull_request?.head.sha ?? process.env.GITHUB_SHA;
-    if (base && !/^0+$/.test(base)) {
-      if (event.pull_request) {
-        base = execFileSync('git', ['merge-base', base, head], { encoding: 'utf8' }).trim();
+    if (event.pull_request) {
+      base = execFileSync('git', ['merge-base', base, head], { encoding: 'utf8' }).trim();
+    } else if (/^0+$/.test(base)) {
+      base = undefined;
+      const defaultBranch = event.repository.default_branch;
+      if (event.ref !== `refs/heads/${defaultBranch}`) {
+        const result = spawnSync('git', ['merge-base', `origin/${defaultBranch}`, head], { encoding: 'utf8' });
+        if (result.status === 0) base = result.stdout.trim();
+        else if (result.status !== 1) throw result.error ?? new Error(result.stderr);
       }
-      paths = execFileSync('git', ['diff', '--name-only', '-z', base, head], { encoding: 'utf8' })
+    }
+    if (base) {
+      paths = execFileSync('git', ['diff', '--name-only', '--no-renames', '-z', base, head], { encoding: 'utf8' })
         .split('\0').filter(Boolean);
     }
   }
