@@ -2,6 +2,7 @@ import type { TrustedJsNotificationV0 } from "@amll-ttml-tool/plugin-sdk-js";
 
 export type NotificationMode = "toast" | "center";
 export type NotificationEntry = TrustedJsNotificationV0 & {
+	source: string;
 	id: number;
 	createdAt: number;
 	read: boolean;
@@ -36,8 +37,9 @@ export function createNotificationModel(initialMode: unknown, mutedSources: unkn
 			listeners.add(listener);
 			return () => { listeners.delete(listener); };
 		},
-		receive: (notice: TrustedJsNotificationV0) => {
-			if (snapshot.mutedSources.includes(notice.source ?? "$app")) return true;
+		receive: ({ source = "$app", ...fields }: TrustedJsNotificationV0) => {
+			if (snapshot.mutedSources.includes(source)) return true;
+			const notice = { ...fields, source };
 			const existing = notice.key === undefined
 				? undefined
 				: snapshot.items.find((item) => item.key === notice.key);
@@ -58,7 +60,7 @@ export function createNotificationModel(initialMode: unknown, mutedSources: unkn
 		setMode: (mode: NotificationMode) => update({ mode, open: false }),
 		setMutedSources: (mutedSources: string[]) => update({
 			mutedSources,
-			items: snapshot.items.filter((item) => !mutedSources.includes(item.source ?? "$app")),
+			items: snapshot.items.filter((item) => !mutedSources.includes(item.source)),
 		}),
 		setOpen: (open: boolean) => update({
 			open,

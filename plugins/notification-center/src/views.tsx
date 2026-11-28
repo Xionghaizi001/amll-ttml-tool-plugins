@@ -231,11 +231,9 @@ export function NotificationCenter({
 									>
 										<Flex align="center" gap="2" wrap="wrap">
 											<Badge size="1" color={colors[item.level]}>{host.i18n.t(`level.${item.level}`)}</Badge>
-											{item.source && (
-												<Text size="1" color="gray">
-													{sourceNames.get(item.source) ?? item.source}
-												</Text>
-											)}
+											<Text size="1" color="gray">
+												{sourceNames.get(item.source) ?? item.source}
+											</Text>
 										</Flex>
 										<div
 											style={{

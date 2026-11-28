@@ -15,19 +15,20 @@ describe("notification center", () => {
 		model.setMutedSources([]);
 		expect(model.receive({ level: "info", content: "restored", source: "other.plugin" })).toBe(mode === "center");
 	});
-	it("keeps popups by default, stores a bounded newest-first history and marks read", () => {
+	it("keeps popups by default, stores sources in bounded newest-first history and marks read", () => {
 		const model = createNotificationModel("invalid");
 		expect(model.receive({ level: "error", content: "first" })).toBe(false);
 		model.setOpen(true);
-		expect(model.getSnapshot().items[0].read).toBe(true);
+		expect(model.getSnapshot().items[0].read).toBe(false);
 		model.setMode("center");
 		model.setOpen(true);
+		expect(model.getSnapshot().items[0].read).toBe(true);
 		for (let i = 0; i < 101; i++) expect(model.receive({ level: "info", content: String(i) })).toBe(true);
 		expect(model.getSnapshot().items).toHaveLength(100);
-		expect(model.getSnapshot().items[0]).toMatchObject({ content: "100", read: true });
+		expect(model.getSnapshot().items[0]).toMatchObject({ content: "100", read: true, source: "$app" });
 		model.setOpen(false);
-		model.receive({ level: "info", content: "unread" });
-		expect(model.getSnapshot().items[0].read).toBe(false);
+		model.receive({ level: "info", content: "unread", source: "other.plugin" });
+		expect(model.getSnapshot().items[0]).toMatchObject({ read: false, source: "other.plugin" });
 		model.remove(model.getSnapshot().items[0].id);
 		expect(model.getSnapshot().items[0].content).toBe("100");
 		model.clear();
