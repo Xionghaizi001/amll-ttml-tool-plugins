@@ -23,7 +23,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-在宿主“设置 → 插件 → 开发模式”选择本项目的 `dist/module/`，确认开发授权并
+在宿主“设置 → 插件 → 开发模式”选择仓库根目录的 `dist/multi-file-demo-<版本号>/`，确认开发授权并
 保持热重载开启。可以分别编辑 `src/config.ts`、`src/commands.ts` 或
 `src/instance.ts`；工具链会监听整个 `src/`，成功编译后宿主只重载这个插件。
 
@@ -36,7 +36,7 @@ pnpm dev
 4. 点击延迟通知后立即修改任意源码；旧实例的 5 秒通知应被取消。
 5. 将 `FAIL_ACTIVATION` 改为 `true`，保存后应看到失败通知且 v1 菜单仍可用；改回
    `false` 后再次保存即可恢复。
-6. 在任意 `src/*.ts` 制造语法错误，终端应报告编译失败而 `dist/module/` 保留上一版；
+6. 在任意 `src/*.ts` 制造语法错误，终端应报告编译失败而 `dist/multi-file-demo-<版本号>/` 保留上一版；
    修复后自动恢复。
 
 ## 验证和打包
@@ -46,4 +46,4 @@ pnpm test
 pnpm run pack
 ```
 
-`dist/module/` 是开发加载目录，`dist/plugins/store/` 中的 ZIP 是正式安装包。
+正式安装包位于仓库根目录的 `dist/multi-file-demo-<版本号>.zip`。

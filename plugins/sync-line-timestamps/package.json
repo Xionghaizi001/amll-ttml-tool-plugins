@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "amll-plugin build",
-    "test": "amll-plugin test",
-    "pack": "amll-plugin pack",
-    "serve": "amll-plugin serve"
+    "build": "amll-plugin build --out-dir ../../dist",
+    "test": "amll-plugin test --out-dir ../../dist",
+    "pack": "amll-plugin pack --out-dir ../../dist",
+    "serve": "amll-plugin serve --out-dir ../../dist"
   },
   "devDependencies": {
     "vitest": "^4.1.10",
-    "@amll-ttml-tool/plugin-toolkit": "file:../../vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz",
+    "@amll-ttml-tool/plugin-toolkit": "file:../../vendor/amll-ttml-tool-plugin-toolkit-0.1.1.tgz",
     "@types/react": "^19.2.3",
     "@amll-ttml-tool/plugin-api": "file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz",
     "@amll-ttml-tool/plugin-sdk-js": "file:../../vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz"

@@ -41,7 +41,7 @@ pnpm run pack
 
 也可以留在根目录使用 `pnpm --dir plugins/time-shift run pack`。无需根目录安装，也不使用 pnpm workspace。两个示例插件还支持 `pnpm dev`。
 
-`dist/module/` 用于宿主开发加载；`dist/plugins/store/<sha256>.zip` 是安装包，`dist/plugins/catalog.json` 是对应目录信息。`node_modules/`、`dist/` 和本地日志不提交。
+产物统一写入仓库根目录的 `dist/`，以 `插件目录名-版本号` 命名。以 `time-shift` 1.1.2 为例，`dist/time-shift-1.1.2/` 是宿主开发加载目录，`dist/time-shift-1.1.2.zip` 是安装包，`dist/time-shift-1.1.2.catalog.json` 是商店目录文件。`pnpm run serve` 会打印该插件的本地 catalog URL。`node_modules/`、`dist/` 和本地日志不提交。
 
 插件目录依赖根目录共享包，因此从本仓库开发时应在插件目录运行安装命令；不再复制或移动插件自己的 `vendor/` 文件。
 
@@ -61,11 +61,11 @@ git push origin time-shift/v1.1.2
 
 版本号只是示例，必须与当前目标插件一致。Git 标签仍指向整个仓库的提交，发布工作流只构建标签指定的插件。
 
-GitHub Actions 会运行该插件的测试、构建两次检查产物可复现性、核对版本和 SHA-256，然后创建同名 Release，附上该插件的 ZIP 和 catalog。它不会升级其他插件，也不会部署或覆盖远程商店。Release 默认不标记为整个仓库的 Latest，请按插件标签查找版本。
+GitHub Actions 会运行该插件的测试、构建两次检查产物可复现性、核对版本和 SHA-256，然后创建同名 Release，附上以 `插件目录名-版本号` 命名的 ZIP 和 catalog。它不会升级其他插件，也不会部署或覆盖远程商店。Release 默认不标记为整个仓库的 Latest，请按插件标签查找版本。
 
 普通 push / pull request 只检查改动目录对应的插件；修改共享文件时检查全部插件。Actions 的手动运行支持输入一个插件目录名，留空检查全部；手动运行只生成构建产物，不发布 Release。根目录选择逻辑可用 `node --test scripts/select-plugins.test.mjs` 检查。
 
-上传到现有远程商店时使用对应 ZIP。catalog 中的 `entry` 是静态商店相对路径，不是 GitHub Release 下载 URL；不要直接把 Release 附件地址当作可订阅的静态商店地址。
+发布到自有静态商店时，把 ZIP 和 catalog 放在同一目录。catalog 的 `entry` 是相对于 catalog 的 ZIP 文件名，宿主使用静态商店中的 catalog URL 订阅。
 
 ## Git 历史与首次上传
 

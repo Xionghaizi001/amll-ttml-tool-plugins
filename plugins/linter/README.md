@@ -27,6 +27,6 @@ pnpm exec tsc --noEmit
 pnpm run pack
 ```
 
-使用 `pnpm run pack` 生成可安装文件（不要使用 pnpm 内置的包发布命令）。输出为 `dist/plugins/store/*.zip` 与 `dist/plugins/catalog.json`；`pnpm build` 输出本地开发模块至 `dist/module/`。SDK/API/toolkit 固定在仓库根目录 `../../vendor/`，构建不依赖相邻仓库。
+使用 `pnpm run pack` 生成可安装文件（不要使用 pnpm 内置的包发布命令）。安装包和商店目录文件分别位于仓库根目录的 `dist/linter-<版本号>.zip` 和 `dist/linter-<版本号>.catalog.json`。`pnpm build` 将开发模块写入 `dist/linter-<版本号>/`。SDK/API/toolkit 固定在仓库根目录 `../../vendor/`，构建不依赖相邻仓库。
 
 第三方许可见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)，也可从插件设置页的独立卡片进入许可证详情页查看。

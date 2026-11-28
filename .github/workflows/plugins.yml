@@ -54,30 +54,36 @@ jobs:
           if [ -d tests ]; then pnpm test; else echo 'No plugin test suite; validating build and package below.'; fi
       - run: pnpm run pack
       - name: Verify artifact version and reproducibility
+        id: verify
         env:
           RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
           PLUGIN: ${{ matrix.plugin }}
         run: |
-          cp dist/plugins/catalog.json /tmp/catalog-first.json
+          export STEM="$PLUGIN-$(node -p "require('./package.json').version.replace('+', '_')")"
+          cp "../../dist/$STEM.catalog.json" /tmp/catalog-first.json
           pnpm run pack
-          cmp /tmp/catalog-first.json dist/plugins/catalog.json
+          cmp /tmp/catalog-first.json "../../dist/$STEM.catalog.json"
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import { createHash } from 'node:crypto';
           import { readFileSync } from 'node:fs';
+          const { STEM, RELEASE_TAG, PLUGIN } = process.env;
           const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
-          const catalog = JSON.parse(readFileSync('dist/plugins/catalog.json', 'utf8'));
+          const catalog = JSON.parse(readFileSync(`../../dist/${STEM}.catalog.json`, 'utf8'));
           assert.equal(catalog.plugins.length, 1);
           const entry = catalog.plugins[0];
           assert.equal(entry.version, pkg.version);
-          assert.match(entry.entry, /^plugins\/store\/[a-f0-9]{64}\.zip$/);
-          assert.equal(createHash('sha256').update(readFileSync(`dist/${entry.entry}`)).digest('hex'), entry.sha256);
-          if (process.env.RELEASE_TAG) assert.equal(process.env.RELEASE_TAG, `${process.env.PLUGIN}/v${entry.version}`);
+          assert.equal(entry.entry, `${STEM}.zip`);
+          assert.equal(createHash('sha256').update(readFileSync(`../../dist/${entry.entry}`)).digest('hex'), entry.sha256);
+          if (RELEASE_TAG) assert.equal(RELEASE_TAG, `${PLUGIN}/v${entry.version}`);
           JS
+          echo "stem=$STEM" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.plugin }}
-          path: plugins/${{ matrix.plugin }}/dist/plugins/
+          name: ${{ steps.verify.outputs.stem }}
+          path: |
+            dist/${{ steps.verify.outputs.stem }}.catalog.json
+            dist/${{ steps.verify.outputs.stem }}.zip
           if-no-files-found: error
 
   release:
@@ -89,13 +95,13 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: ${{ fromJSON(needs.select.outputs.plugins)[0] }}
           path: artifact
+          merge-multiple: true
       - name: Publish this plugin only
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$RELEASE_TAG" artifact/catalog.json artifact/store/*.zip \
+          gh release create "$RELEASE_TAG" artifact/*.catalog.json artifact/*.zip \
             --verify-tag --title "$RELEASE_TAG" --notes "Plugin package for $RELEASE_TAG." --latest=false

@@ -9,7 +9,7 @@ pnpm run pack
 pnpm serve
 ```
 
-仓库根目录 `../../vendor/` 保存公开 API/SDK/toolkit 的锁定 tarball；React/Radix 由宿主共享。`dist/plugins/store/<sha256>.zip` 同时用于商店与宿主 factory lock，源码和业务单元测试仅在本仓库维护。宿主中的真实 artifact 合同与 `tests/plugins/browser/metadata.browser-check.mjs` 覆盖消费、编辑和启停恢复。远端未发布，Tauri/macOS/Linux 与生产包尚未验收。
+仓库根目录 `../../vendor/` 保存公开 API/SDK/toolkit 的锁定 tarball；React/Radix 由宿主共享。仓库根目录下的 `dist/metadata-<版本号>.zip` 同时用于商店与宿主 factory lock，源码和业务单元测试仅在本仓库维护。宿主中的真实 artifact 合同与 `tests/plugins/browser/metadata.browser-check.mjs` 覆盖消费、编辑和启停恢复。远端未发布，Tauri/macOS/Linux 与生产包尚未验收。
 
 文件名推导、默认作者元数据和文件保存流程由宿主负责；Ruby 与分词不在本插件范围。许可证沿用上游 LICENSE。
 

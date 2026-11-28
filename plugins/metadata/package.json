@@ -4,15 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/render-docs.mjs && amll-plugin build",
-    "test": "node scripts/render-docs.mjs && amll-plugin test",
-    "pack": "node scripts/render-docs.mjs && amll-plugin pack",
-    "serve": "amll-plugin serve",
+    "build": "node scripts/render-docs.mjs && amll-plugin build --out-dir ../../dist",
+    "test": "node scripts/render-docs.mjs && amll-plugin test --out-dir ../../dist",
+    "pack": "node scripts/render-docs.mjs && amll-plugin pack --out-dir ../../dist",
+    "serve": "amll-plugin serve --out-dir ../../dist",
     "docs:build": "node scripts/render-docs.mjs"
   },
   "devDependencies": {
     "vitest": "^4.1.10",
-    "@amll-ttml-tool/plugin-toolkit": "file:../../vendor/amll-ttml-tool-plugin-toolkit-0.1.0.tgz",
+    "@amll-ttml-tool/plugin-toolkit": "file:../../vendor/amll-ttml-tool-plugin-toolkit-0.1.1.tgz",
     "@types/react": "^19.2.3",
     "@amll-ttml-tool/plugin-api": "file:../../vendor/amll-ttml-tool-plugin-api-0.1.0.tgz",
     "@amll-ttml-tool/plugin-sdk-js": "file:../../vendor/amll-ttml-tool-plugin-sdk-js-0.1.0.tgz",

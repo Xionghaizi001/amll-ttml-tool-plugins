@@ -6,7 +6,7 @@ AMLL TTML Tool 独立出厂插件，id：`builtin.outline`，侧栏：`builtin.o
 
 ## 本地构建
 
-`pnpm install --frozen-lockfile`，然后 `pnpm test`、`pnpm run pack`。ZIP 与 catalog 输出到 `dist/plugins/`；`pnpm run serve` 可供本地商店加载。React 由宿主共享，无宿主内部路径依赖，构建 guard 检查依赖边界。
+`pnpm install --frozen-lockfile`，然后 `pnpm test`、`pnpm run pack`。安装包和商店目录文件分别位于仓库根目录的 `dist/outline-<版本号>.zip` 和 `dist/outline-<版本号>.catalog.json`。`pnpm run serve` 会打印本地 catalog URL。React 由宿主共享，无宿主内部路径依赖，构建 guard 检查依赖边界。
 
 依赖的 SDK/工具链 tarball 已固定在仓库根目录 `../../vendor/`。SDK 源码真相源是宿主 packages；更新后先在宿主构建 API/SDK，再同步 toolkit/vendor 并打包 toolkit，把三份 tarball 放入插件仓库根目录 vendor 后更新 lock。SDK 仍为 0.1.0 开发快照，本插件需要 2026-10-27 新增的 host.editor 端口，不能安装到未开放这些接口的旧宿主。
 

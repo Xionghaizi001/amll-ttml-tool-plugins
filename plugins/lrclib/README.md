@@ -12,6 +12,6 @@ pnpm test
 pnpm run pack
 ```
 
-产物：`dist/plugins/catalog.json` 和 `dist/plugins/store/<sha256>.zip`。宿主仅消费 `factory-plugins.lock.json` 锁定 ZIP，无源码目录依赖。版本和发布标签为 `lrclib/v1.0.0`；沿用根仓库 CI 的目录发现机制。
+安装包和商店目录文件分别位于仓库根目录的 `dist/lrclib-<版本号>.zip` 和 `dist/lrclib-<版本号>.catalog.json`。宿主仅消费 `factory-plugins.lock.json` 锁定 ZIP，无源码目录依赖。发布标签使用 `lrclib/v<版本号>`，由根仓库 CI 识别。
 
 测试在 `tests/lrclib.test.ts`；真实宿主合同在宿主 `tests/plugins/trusted/migrated-artifacts.test.ts`。浏览器步骤：在宿主启动 Vite 后运行 `node tests/plugins/browser/lrclib.browser-check.mjs http://127.0.0.1:5191/`，使用隔离 Chrome 会话和拦截的 LRCLIB 响应验证真实请求链路/UI，不请求远端服务。2026-11-09 真实 Chrome 经共享网络端口请求远端 LRCLIB 返回 HTTP 200、20 条结果；桌面原生 WebView/CORS 与生产包运行仍需实机验收。

@@ -13,4 +13,4 @@ pnpm serve
 
 仓库根目录 `../../vendor/` 为本次新增 word-editor、host.segmentation 和 ruby:null 支持的公开 API/SDK/toolkit tarball。视图只收 PluginWordV0/layout，不访问宿主 Jotai/内部类型；分词复用 `host.segmentation` 当前配置，无私有导入或复制分词实现。共享算法当前仍在宿主，后续分词插件化后再声明依赖并切换 provider。警告状态仅保留到本次激活结束，不存储歌词副本。
 
-产物 `dist/plugins/store/<sha256>.zip` 与宿主 factory lock 一致；宿主真实 artifact 合同及 `tests/plugins/browser/ruby.browser-check.mjs` 验证消费与启停。远端尚未发布；Tauri/macOS/Linux 和生产安装包未验收。许可证沿用上游 LICENSE。
+仓库根目录下的 `dist/ruby-<版本号>.zip` 与宿主 factory lock 一致；宿主真实 artifact 合同及 `tests/plugins/browser/ruby.browser-check.mjs` 验证消费与启停。远端尚未发布；Tauri/macOS/Linux 和生产安装包未验收。许可证沿用上游 LICENSE。
