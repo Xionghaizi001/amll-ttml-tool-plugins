@@ -1,0 +1,58 @@
+{
+  "title": { "default": "NetEase Cloud Music", "zh-CN": "网易云音乐" },
+  "settings.desc": {
+    "default": "Sign in to load NetEase audio by ncmMusicId and to use your account for metadata lookups.",
+    "zh-CN": "登录后可按 ncmMusicId 加载网易云音频，并在获取元数据时使用账号。"
+  },
+  "command.loadAudio": { "default": "Load audio from NetEase Cloud Music", "zh-CN": "从网易云音乐加载音频" },
+  "selectId.title": { "default": "Select a NetEase song ID", "zh-CN": "选择网易云音乐 ID" },
+  "selectId.desc": {
+    "default": "Several NetEase IDs were found. Choose one to load its audio.",
+    "zh-CN": "检测到多个网易云音乐 ID，请选择一个加载音频。"
+  },
+  "selectId.label": { "default": "Song ID", "zh-CN": "歌曲 ID" },
+  "audio.noId": {
+    "default": "Add an ncmMusicId to the metadata first.",
+    "zh-CN": "请先在元数据中填写 ncmMusicId。"
+  },
+  "audio.noUrl": {
+    "default": "No audio URL available; the song may require VIP or a valid login.",
+    "zh-CN": "找不到音频 URL，可能需要 VIP 或有效登录。"
+  },
+  "audio.downloading": { "default": "Downloading NetEase audio", "zh-CN": "正在下载网易云音频" },
+  "audio.loaded": { "default": "Audio loaded: {name}", "zh-CN": "已加载音频：{name}" },
+  "audio.failed": { "default": "Failed to load audio: {message}", "zh-CN": "加载音频失败：{message}" },
+  "metadata.unavailable": {
+    "default": "NetEase metadata is unavailable. Enable Metadata Editor and re-enable this plugin.",
+    "zh-CN": "网易云元数据接入暂不可用，请启用 Metadata Editor 后重新启用本插件。"
+  },
+  "checking": { "default": "Checking…", "zh-CN": "检查中…" },
+  "notLoggedIn": { "default": "Not signed in", "zh-CN": "未登录" },
+  "refresh": { "default": "Check status", "zh-CN": "检查状态" },
+  "refresh.ok": { "default": "NetEase login is valid", "zh-CN": "网易云登录有效" },
+  "refresh.expired": { "default": "NetEase login has expired: {message}", "zh-CN": "网易云登录已失效：{message}" },
+  "logout": { "default": "Sign out", "zh-CN": "退出登录" },
+  "logout.done": { "default": "Signed out of NetEase", "zh-CN": "已退出网易云登录" },
+  "risk.text": {
+    "default": "Signing in goes through a third-party NetEase API proxy (ncmapi.bikonoo.com). Your account may be flagged or restricted by NetEase.",
+    "zh-CN": "登录经由第三方网易云接口代理（ncmapi.bikonoo.com）。账号可能被网易云风控或限制使用。"
+  },
+  "risk.confirm": { "default": "I understand the risk", "zh-CN": "我已了解风险" },
+  "tab.phone": { "default": "Phone code", "zh-CN": "手机号验证码" },
+  "phone.placeholder": { "default": "Phone number", "zh-CN": "手机号码" },
+  "captcha.placeholder": { "default": "Verification code", "zh-CN": "验证码" },
+  "captcha.send": { "default": "Send", "zh-CN": "发送" },
+  "captcha.sent": { "default": "Verification code sent", "zh-CN": "验证码已发送" },
+  "captcha.failed": { "default": "Failed to send code: {message}", "zh-CN": "验证码发送失败：{message}" },
+  "login": { "default": "Sign in", "zh-CN": "登录" },
+  "login.success": { "default": "Welcome back, {name}", "zh-CN": "欢迎回来，{name}" },
+  "login.failed": { "default": "Sign-in failed: {message}", "zh-CN": "登录失败：{message}" },
+  "cookie.hint": { "default": "Paste a cookie containing MUSIC_U.", "zh-CN": "请输入包含 MUSIC_U 的 Cookie。" },
+  "cookie.invalid": { "default": "No valid MUSIC_U found", "zh-CN": "未找到有效的 MUSIC_U" },
+  "cookie.verify": { "default": "Verify and sign in", "zh-CN": "验证并登录" },
+  "storage.failed": { "default": "Plugin storage failed: {message}", "zh-CN": "插件存储失败：{message}" },
+  "storage.note": {
+    "default": "Only MUSIC_U and the public profile are kept in this plugin's local storage (unencrypted). They are never written to lyric files.",
+    "zh-CN": "仅在本插件的本地存储中保存 MUSIC_U 和公开资料（未加密），不会写入歌词文件。"
+  }
+}

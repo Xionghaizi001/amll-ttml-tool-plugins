@@ -1,0 +1,29 @@
+{
+  "id": "provider.NeteaseCloudMusic",
+  "name": "NetEase Cloud Music",
+  "author": "xionghaizi001",
+  "version": "1.0.0",
+  "apiVersion": 0,
+  "kind": "function",
+  "runtime": "trusted-js",
+  "entry": "index.js",
+  "capabilities": [
+    "ui.notify",
+    "ui.form",
+    "network.http",
+    "storage.kv"
+  ],
+  "networkDomains": [
+    "ncmapi.bikonoo.com",
+    "music.126.net"
+  ],
+  "dependencies": [
+    { "id": "builtin.metadata", "version": "^1.1.0", "optional": true }
+  ],
+  "description": "NetEase Cloud Music login, audio loading by ncmMusicId and a metadata provider",
+  "contributes": {
+    "strings": [
+      "strings/strings.json"
+    ]
+  }
+}

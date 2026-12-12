@@ -16,6 +16,7 @@ AMLL TTML Tool 插件源码总仓库。每个 `plugins/<名称>/` 都是独立�
 | [metronome](plugins/metronome) | 节拍器 |
 | [notification-center](plugins/notification-center) | 右上角通知中心、通知显示设置（出厂插件） |
 | [multi-file-demo](plugins/multi-file-demo) | 多文件插件示例 |
+| [netease-cloud-music](plugins/netease-cloud-music) | 网易云音乐登录、按 ID 加载音频、元数据提供者（非内置） |
 | [outline](plugins/outline) | 歌词大纲 |
 | [plain-text-import](plugins/plain-text-import) | 纯文本导入 |
 | [ruby](plugins/ruby) | 注音工具 |
