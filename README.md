@@ -19,6 +19,7 @@ AMLL TTML Tool 插件源码总仓库。每个 `plugins/<名称>/` 都是独立�
 | [netease-cloud-music](plugins/netease-cloud-music) | 网易云音乐登录、按 ID 加载音频、元数据提供者（非内置） |
 | [outline](plugins/outline) | 歌词大纲 |
 | [plain-text-import](plugins/plain-text-import) | 纯文本导入 |
+| [playback-follow](plugins/playback-follow) | 自动翻页与行高亮 |
 | [ruby](plugins/ruby) | 注音工具 |
 | [segmentation](plugins/segmentation) | 分词工具 |
 | [sync-line-timestamps](plugins/sync-line-timestamps) | 行时间戳同步 |

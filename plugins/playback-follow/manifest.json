@@ -1,0 +1,12 @@
+{
+  "id": "xionghaizi001.playback-follow",
+  "name": "自动翻页与行高亮",
+  "author": "Xionghaizi001",
+  "version": "1.0.0",
+  "apiVersion": 0,
+  "kind": "function",
+  "runtime": "trusted-js",
+  "entry": "index.js",
+  "capabilities": ["storage.kv"],
+  "description": "随播放进度滚动歌词编辑器并高亮当前行。"
+}
