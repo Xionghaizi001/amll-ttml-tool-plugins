@@ -4,8 +4,8 @@
     "zh-CN": "通知中心"
   },
   "sources": {
-    "default": "Managed sources",
-    "zh-CN": "受管来源"
+    "default": "Notification sources",
+    "zh-CN": "通知来源"
   },
   "sourcesDescription": {
     "default": "Disabled sources are hidden from both popups and the notification center.",

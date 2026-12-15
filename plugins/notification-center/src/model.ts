@@ -19,6 +19,7 @@ export function createNotificationModel(initialMode: unknown, mutedSources: unkn
 	let snapshot = {
 		mode: initialMode === "center" ? "center" as NotificationMode : "toast" as NotificationMode,
 		open: false,
+		previewIds: [] as number[],
 		items: [] as NotificationEntry[],
 		mutedSources: Array.isArray(mutedSources) ? mutedSources.filter((id): id is string => typeof id === "string") : [],
 	};
@@ -26,6 +27,12 @@ export function createNotificationModel(initialMode: unknown, mutedSources: unkn
 	const listeners = new Set<() => void>();
 	const update = (patch: Partial<typeof snapshot>) => {
 		snapshot = { ...snapshot, ...patch };
+		if (snapshot.open || snapshot.mode !== "center") {
+			snapshot.previewIds = [];
+		} else if (patch.items && snapshot.previewIds.length) {
+			const ids = new Set(patch.items.map((item) => item.id));
+			snapshot.previewIds = snapshot.previewIds.filter((id) => ids.has(id));
+		}
 		if (snapshot.mode === "toast" && !snapshot.items.some(needsCenter)) {
 			snapshot.open = false;
 		}
@@ -54,8 +61,14 @@ export function createNotificationModel(initialMode: unknown, mutedSources: unkn
 					read: snapshot.open && (snapshot.mode === "center" || needsCenter(notice)),
 				}, ...snapshot.items];
 			let ordinaryCount = 0;
-			update({ items: items.filter((item) => item.persistent || ++ordinaryCount <= 100) });
+			update({
+				items: items.filter((item) => item.persistent || ++ordinaryCount <= 100),
+				previewIds: existing ? snapshot.previewIds : [...snapshot.previewIds, sequence],
+			});
 			return snapshot.mode === "center" || needsCenter(notice);
+		},
+		finishPreview: (id: number) => {
+			if (snapshot.previewIds[0] === id) update({ previewIds: snapshot.previewIds.slice(1) });
 		},
 		setMode: (mode: NotificationMode) => update({ mode, open: false }),
 		setMutedSources: (mutedSources: string[]) => update({

@@ -4,6 +4,28 @@ import { createNotificationModel } from "../src/model";
 import { activate } from "../src/plugin";
 
 describe("notification center", () => {
+	it("queues only new notifications while the center is closed in center mode", () => {
+		const model = createNotificationModel("toast");
+		const notice = { level: "info", content: "hello", source: "$app" } as const;
+		model.receive(notice);
+		model.setMode("center");
+		expect(model.getSnapshot().previewIds).toEqual([]);
+		model.receive({ ...notice, key: "task", progress: 0 });
+		model.receive({ ...notice, key: "task", progress: 1 });
+		model.receive(notice);
+		const [latest, task] = model.getSnapshot().items;
+		expect(model.getSnapshot().previewIds).toEqual([task.id, latest.id]);
+		model.finishPreview(task.id);
+		expect(model.getSnapshot().previewIds).toEqual([latest.id]);
+		expect(model.getSnapshot().items[1].read).toBe(false);
+		model.setOpen(true);
+		model.receive(notice);
+		model.setOpen(false);
+		expect(model.getSnapshot().previewIds).toEqual([]);
+		model.receive(notice);
+		model.setMode("toast");
+		expect(model.getSnapshot().previewIds).toEqual([]);
+	});
 	it.each(["toast", "center"])("hides muted sources from both history and delivery in %s mode", (mode) => {
 		const model = createNotificationModel(mode, ["muted.plugin", "$app"]);
 		expect(model.receive({ level: "error", content: "hidden", source: "muted.plugin" })).toBe(true);

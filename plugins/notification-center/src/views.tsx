@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import {
 	Badge,
 	Box,
@@ -8,10 +8,12 @@ import {
 	Heading,
 	IconButton,
 	Popover,
+	Portal,
 	Progress,
 	Select,
 	Switch,
 	Text,
+	Theme,
 } from "@radix-ui/themes";
 import type { TrustedJsHostV0 } from "@amll-ttml-tool/plugin-sdk-js";
 import {
@@ -119,6 +121,62 @@ function NotificationActions({
 	);
 }
 
+function NotificationPreview({ item, model, source }: {
+	item: NotificationEntry;
+	model: NotificationModel;
+	source: string;
+}) {
+	const animate = useCallback((node: HTMLDivElement | null) => {
+		if (!node) return;
+		const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const hidden = {
+			opacity: 0,
+			transform: reduced ? "none" : "translateY(calc(-100% - 24px))",
+		};
+		const visible = { opacity: 1, transform: "none" };
+		const animation = node.animate([
+			{ ...hidden, easing: "cubic-bezier(.2, .9, .3, 1.14)" },
+			{ ...visible, offset: 360 / 4600 },
+			{ ...visible, offset: 4360 / 4600, easing: "ease-in" },
+			hidden,
+		], { duration: 4600, fill: "both" });
+		animation.onfinish = () => model.finishPreview(item.id);
+		return () => animation.cancel();
+	}, [item.id, model]);
+
+	return (
+		<Portal>
+			<Theme asChild>
+				<div ref={animate} role="status" style={{
+					position: "fixed", top: 16, right: 16, zIndex: 10000,
+					width: "min(360px, calc(100vw - 32px))", pointerEvents: "none",
+				}}>
+					<Card style={{
+						background: "var(--color-panel-translucent)", backdropFilter: "blur(20px)",
+						boxShadow: "var(--shadow-4)", overflowWrap: "anywhere",
+					}}>
+						<Flex gap="2" align="center" mb="1">
+							<Badge color={colors[item.level]}><Bell /></Badge>
+							<Text size="1" weight="medium" truncate>{source}</Text>
+						</Flex>
+						<div style={{
+							fontSize: "var(--font-size-2)", whiteSpace: "pre-wrap",
+							display: "-webkit-box", WebkitBoxOrient: "vertical",
+							WebkitLineClamp: 4, overflow: "hidden", maxHeight: "25vh",
+						}}>
+							{typeof item.content === "function" ? item.content() : item.content}
+							{item.detail && <Text as="div" size="1" color="gray">{item.detail}</Text>}
+						</div>
+						{item.progress !== undefined && (
+							<Progress mt="2" value={item.progress * 100} color={colors[item.level]} />
+						)}
+					</Card>
+				</div>
+			</Theme>
+		</Portal>
+	);
+}
+
 export function NotificationCenter({
 	model,
 	host,
@@ -126,7 +184,7 @@ export function NotificationCenter({
 	model: NotificationModel;
 	host: TrustedJsHostV0;
 }) {
-	const { open, items: history, mode } = useSyncExternalStore(
+	const { open, items: history, mode, previewIds } = useSyncExternalStore(
 		model.subscribe,
 		model.getSnapshot,
 	);
@@ -139,8 +197,17 @@ export function NotificationCenter({
 	const items = mode === "center" ? history : history.filter(needsCenter);
 	const unread = items.filter((item) => !item.read).length;
 	if (mode === "toast" && !items.length) return null;
+	const preview = items.find((item) => item.id === previewIds[0]);
 	return (
 		<Popover.Root open={open} onOpenChange={model.setOpen}>
+			{preview && (
+				<NotificationPreview
+					key={preview.id}
+					item={preview}
+					model={model}
+					source={sourceNames.get(preview.source) ?? preview.source}
+				/>
+			)}
 			<Popover.Trigger>
 				<Button size="1" variant="soft">
 					<Bell />
