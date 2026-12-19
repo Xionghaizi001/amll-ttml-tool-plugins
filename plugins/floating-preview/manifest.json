@@ -1,0 +1,12 @@
+{
+  "id": "xionghaizi001.floating-preview",
+  "name": "歌词预览浮窗",
+  "author": "Xionghaizi001",
+  "version": "1.0.1",
+  "apiVersion": 0,
+  "kind": "function",
+  "runtime": "trusted-js",
+  "entry": "index.js",
+  "capabilities": [],
+  "description": "在非预览页面同步预览歌词，支持拖动、调整大小和切换到预览页。"
+}

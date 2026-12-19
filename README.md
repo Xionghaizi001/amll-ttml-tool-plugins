@@ -6,6 +6,7 @@ AMLL TTML Tool 插件源码总仓库。每个 `plugins/<名称>/` 都是独立�
 
 | 目录 | 用途 |
 | --- | --- |
+| [floating-preview](plugins/floating-preview) | 可拖动、缩放的歌词预览浮窗 |
 | [formats](plugins/formats) | 歌词格式支持 |
 | [github](plugins/github) | GitHub PAT 登录、身份查询与带凭据 POST（非内置） |
 | [hot-reload-demo](plugins/hot-reload-demo) | 热重载示例 |
