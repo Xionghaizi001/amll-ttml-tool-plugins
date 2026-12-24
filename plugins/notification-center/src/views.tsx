@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
 	Badge,
 	Box,
@@ -177,6 +177,287 @@ function NotificationPreview({ item, model, source }: {
 	);
 }
 
+const prefersReducedMotion = () =>
+	typeof window !== "undefined" &&
+	window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function EmptyNotificationState({ text }: { text: string }) {
+	const animate = useCallback((node: HTMLDivElement | null) => {
+		if (!node) return;
+		const reduced = prefersReducedMotion();
+		const animation = node.animate(
+			reduced
+				? [{ opacity: 0 }, { opacity: 1 }]
+				: [
+						{ opacity: 0, transform: "translateY(6px)" },
+						{ opacity: 1, transform: "none" },
+					],
+			{ duration: 220, easing: "ease-out" },
+		);
+		return () => animation.cancel();
+	}, []);
+	return (
+		<Flex
+			direction="column"
+			align="center"
+			justify="center"
+			flexGrow="1"
+			py="6"
+			style={{ overflow: "hidden" }}
+		>
+			<Flex ref={animate} direction="column" align="center" gap="2">
+				<Bell />
+				<Text size="2" color="gray">
+					{text}
+				</Text>
+			</Flex>
+		</Flex>
+	);
+}
+
+function NotificationListItem({
+	item,
+	source,
+	host,
+	text,
+	close,
+	isLast,
+	animateEnter,
+	exitDelay,
+	onDismiss,
+	onExitDone,
+}: {
+	item: NotificationEntry;
+	source: string;
+	host: TrustedJsHostV0;
+	text: ReturnType<typeof labels>;
+	close: () => void;
+	isLast: boolean;
+	animateEnter: boolean;
+	exitDelay: number | undefined;
+	onDismiss: (id: number) => void;
+	onExitDone: (id: number) => void;
+}) {
+	const wrapperRef = useRef<HTMLDivElement | null>(null);
+	const enteredRef = useRef(false);
+	const exitingRef = useRef(false);
+
+	useLayoutEffect(() => {
+		const node = wrapperRef.current;
+		if (!node || !animateEnter || enteredRef.current) return;
+		enteredRef.current = true;
+		const reduced = prefersReducedMotion();
+		const height = node.offsetHeight;
+		const marginBottom = isLast ? 0 : 8;
+		node.style.overflow = "hidden";
+		const animation = node.animate(
+			reduced
+				? [{ opacity: 0 }, { opacity: 1 }]
+				: [
+						{
+							height: "0px",
+							marginBottom: "0px",
+							opacity: 0,
+							transform: "translateY(-10px) scale(0.97)",
+						},
+						{
+							height: `${height}px`,
+							marginBottom: `${marginBottom}px`,
+							opacity: 1,
+							transform: "none",
+						},
+					],
+			{
+				duration: reduced ? 180 : 280,
+				easing: reduced ? "ease-out" : "cubic-bezier(0.22, 1, 0.36, 1)",
+			},
+		);
+		animation.onfinish = () => {
+			if (!exitingRef.current) node.style.overflow = "";
+		};
+		return () => {
+			animation.cancel();
+			if (!exitingRef.current) node.style.overflow = "";
+		};
+	}, [animateEnter, isLast]);
+
+	useEffect(() => {
+		const node = wrapperRef.current;
+		if (!node || exitDelay === undefined || exitingRef.current) return;
+		exitingRef.current = true;
+		const reduced = prefersReducedMotion();
+		const height = node.offsetHeight;
+		const marginBottom = Number.parseFloat(getComputedStyle(node).marginBottom) || 0;
+		node.style.overflow = "hidden";
+		node.style.pointerEvents = "none";
+		const animation = node.animate(
+			reduced
+				? [{ opacity: 1 }, { opacity: 0 }]
+				: [
+						{
+							height: `${height}px`,
+							marginBottom: `${marginBottom}px`,
+							opacity: 1,
+							transform: "none",
+						},
+						{
+							height: "0px",
+							marginBottom: "0px",
+							opacity: 0,
+							transform: "translateX(24px) scale(0.96)",
+						},
+					],
+			{
+				duration: reduced ? 150 : 220,
+				delay: exitDelay,
+				easing: reduced ? "ease-in" : "cubic-bezier(0.4, 0, 1, 1)",
+				fill: "forwards",
+			},
+		);
+		animation.onfinish = () => onExitDone(item.id);
+		return () => animation.cancel();
+	}, [exitDelay, item.id, onExitDone]);
+
+	return (
+		<div
+			ref={wrapperRef}
+			style={{
+				flexShrink: 0,
+				marginBottom: isLast ? 0 : 8,
+			}}
+		>
+			<Card
+				style={{
+					borderLeft: `3px solid var(--${colors[item.level]}-9)`,
+				}}
+			>
+				<Flex gap="3" justify="between" align="start">
+					<Flex
+						direction="column"
+						gap="1"
+						flexGrow="1"
+						style={{ minWidth: 0, overflowWrap: "anywhere" }}
+					>
+						<Flex align="center" gap="2" wrap="wrap">
+							<Badge size="1" color={colors[item.level]}>
+								{host.i18n.t(`level.${item.level}`)}
+							</Badge>
+							<Text size="1" color="gray">
+								{source}
+							</Text>
+						</Flex>
+						<div
+							style={{
+								fontSize: "var(--font-size-2)",
+								whiteSpace: "pre-wrap",
+							}}
+						>
+							{typeof item.content === "function"
+								? item.content()
+								: item.content}
+						</div>
+						{item.detail && (
+							<Text
+								size="2"
+								color="gray"
+								style={{ whiteSpace: "pre-wrap" }}
+							>
+								{item.detail}
+							</Text>
+						)}
+						<Text size="1" color="gray">
+							{new Date(item.createdAt).toLocaleString(host.i18n.locale)}
+						</Text>
+						{item.progress !== undefined && (
+							<Flex align="center" gap="2" mt="1">
+								<Progress
+									value={item.progress * 100}
+									color={colors[item.level]}
+									aria-label={text.progress}
+								/>
+								<Text size="1" color="gray">
+									{new Intl.NumberFormat(host.i18n.locale, {
+										style: "percent",
+									}).format(item.progress)}
+								</Text>
+							</Flex>
+						)}
+						{(item.onClick || Boolean(item.actions?.length)) && (
+							<NotificationActions item={item} close={close} text={text} />
+						)}
+					</Flex>
+					{canDismiss(item) && (
+						<IconButton
+							size="1"
+							variant="ghost"
+							color="gray"
+							aria-label={text.dismiss}
+							disabled={exitDelay !== undefined}
+							onClick={() => onDismiss(item.id)}
+						>
+							×
+						</IconButton>
+					)}
+				</Flex>
+			</Card>
+		</div>
+	);
+}
+
+function NotificationList({
+	items,
+	sourceNames,
+	host,
+	text,
+	close,
+	exitingDelays,
+	onDismiss,
+	onExitDone,
+}: {
+	items: NotificationEntry[];
+	sourceNames: Map<string, string>;
+	host: TrustedJsHostV0;
+	text: ReturnType<typeof labels>;
+	close: () => void;
+	exitingDelays: Map<number, number>;
+	onDismiss: (id: number) => void;
+	onExitDone: (id: number) => void;
+}) {
+	const initialIdsRef = useRef<Set<number> | null>(null);
+	if (initialIdsRef.current === null) {
+		initialIdsRef.current = new Set(items.map((item) => item.id));
+	}
+
+	return (
+		<Flex
+			direction="column"
+			style={{
+				overflowY: items.length ? "auto" : "hidden",
+				overflowX: "hidden",
+				minHeight: 240,
+				maxHeight: "min(420px, 65vh)",
+			}}
+		>
+			{!items.length && <EmptyNotificationState text={text.empty} />}
+			{items.map((item, index) => (
+				<NotificationListItem
+					key={item.id}
+					item={item}
+					source={sourceNames.get(item.source) ?? item.source}
+					host={host}
+					text={text}
+					close={close}
+					isLast={index === items.length - 1}
+					animateEnter={!initialIdsRef.current!.has(item.id)}
+					exitDelay={exitingDelays.get(item.id)}
+					onDismiss={onDismiss}
+					onExitDone={onExitDone}
+				/>
+			))}
+		</Flex>
+	);
+}
+
 export function NotificationCenter({
 	model,
 	host,
@@ -188,6 +469,50 @@ export function NotificationCenter({
 		model.subscribe,
 		model.getSnapshot,
 	);
+	const [exitingDelays, setExitingDelays] = useState<Map<number, number>>(
+		() => new Map(),
+	);
+	const pendingRemovalRef = useRef<Set<number>>(new Set());
+
+	const flushPending = useCallback(() => {
+		if (!pendingRemovalRef.current.size) return;
+		const ids = Array.from(pendingRemovalRef.current);
+		pendingRemovalRef.current.clear();
+		setExitingDelays((prev) => (prev.size ? new Map() : prev));
+		for (const id of ids) model.remove(id);
+	}, [model]);
+
+	useEffect(() => {
+		if (!open) flushPending();
+	}, [open, flushPending]);
+
+	useEffect(() => flushPending, [flushPending]);
+
+	const handleDismiss = useCallback((id: number) => {
+		if (pendingRemovalRef.current.has(id)) return;
+		pendingRemovalRef.current.add(id);
+		setExitingDelays((prev) => {
+			const next = new Map(prev);
+			next.set(id, 0);
+			return next;
+		});
+	}, []);
+
+	const handleExitDone = useCallback(
+		(id: number) => {
+			if (!pendingRemovalRef.current.has(id)) return;
+			pendingRemovalRef.current.delete(id);
+			setExitingDelays((prev) => {
+				if (!prev.has(id)) return prev;
+				const next = new Map(prev);
+				next.delete(id);
+				return next;
+			});
+			model.remove(id);
+		},
+		[model],
+	);
+
 	const text = labels(host);
 	const sourceNames = new Map(
 		host.notificationCenter
@@ -196,6 +521,27 @@ export function NotificationCenter({
 	);
 	const items = mode === "center" ? history : history.filter(needsCenter);
 	const unread = items.filter((item) => !item.read).length;
+
+	const handleClear = useCallback(() => {
+		const dismissible = items.filter(
+			(item) => canDismiss(item) && !pendingRemovalRef.current.has(item.id),
+		);
+		if (!dismissible.length) return;
+		setExitingDelays((prev) => {
+			const next = new Map(prev);
+			dismissible.forEach((item, index) => {
+				pendingRemovalRef.current.add(item.id);
+				next.set(item.id, Math.min(index * 25, 150));
+			});
+			return next;
+		});
+	}, [items]);
+
+	const canClear = items.some(
+		(item) => canDismiss(item) && !exitingDelays.has(item.id),
+	);
+	const closePopover = useCallback(() => model.setOpen(false), [model]);
+
 	if (mode === "toast" && !items.length) return null;
 	const preview = items.find((item) => item.id === previewIds[0]);
 	return (
@@ -230,8 +576,8 @@ export function NotificationCenter({
 								size="1"
 								variant="ghost"
 								color="gray"
-								disabled={!items.some(canDismiss)}
-								onClick={model.clear}
+								disabled={!canClear}
+								onClick={handleClear}
 							>
 								{text.clear}
 							</Button>
@@ -257,100 +603,16 @@ export function NotificationCenter({
 							</Popover.Close>
 						</Flex>
 					</Flex>
-					<Flex
-						direction="column"
-						gap="2"
-						style={{
-							overflowY: "auto",
-							minHeight: 240,
-							maxHeight: "min(420px, 65vh)",
-						}}
-					>
-						{!items.length && (
-							<Flex
-								direction="column"
-								align="center"
-								justify="center"
-								gap="2"
-								flexGrow="1"
-								py="6"
-							>
-								<Bell />
-								<Text size="2" color="gray">
-									{text.empty}
-								</Text>
-							</Flex>
-						)}
-						{items.map((item) => (
-							<Card
-								key={item.id}
-								style={{
-									flexShrink: 0,
-									borderLeft: `3px solid var(--${colors[item.level]}-9)`,
-								}}
-							>
-								<Flex gap="3" justify="between" align="start">
-									<Flex
-										direction="column"
-										gap="1"
-										flexGrow="1"
-										style={{ minWidth: 0, overflowWrap: "anywhere" }}
-									>
-										<Flex align="center" gap="2" wrap="wrap">
-											<Badge size="1" color={colors[item.level]}>{host.i18n.t(`level.${item.level}`)}</Badge>
-											<Text size="1" color="gray">
-												{sourceNames.get(item.source) ?? item.source}
-											</Text>
-										</Flex>
-										<div
-											style={{
-												fontSize: "var(--font-size-2)",
-												whiteSpace: "pre-wrap",
-											}}
-										>
-											{typeof item.content === "function"
-												? item.content()
-												: item.content}
-										</div>
-										{item.detail && (
-											<Text
-												size="2"
-												color="gray"
-												style={{ whiteSpace: "pre-wrap" }}
-											>
-												{item.detail}
-											</Text>
-										)}
-										<Text size="1" color="gray">
-											{new Date(item.createdAt).toLocaleString(
-												host.i18n.locale,
-											)}
-										</Text>
-										{item.progress !== undefined && (
-											<Flex align="center" gap="2" mt="1">
-												<Progress value={item.progress * 100} color={colors[item.level]} aria-label={text.progress} />
-												<Text size="1" color="gray">
-													{new Intl.NumberFormat(host.i18n.locale, { style: "percent" }).format(item.progress)}
-												</Text>
-											</Flex>
-										)}
-										{(item.onClick || Boolean(item.actions?.length)) && (
-											<NotificationActions item={item} close={() => model.setOpen(false)} text={text} />
-										)}
-									</Flex>
-									{canDismiss(item) && <IconButton
-										size="1"
-										variant="ghost"
-										color="gray"
-										aria-label={text.dismiss}
-										onClick={() => model.remove(item.id)}
-									>
-										×
-									</IconButton>}
-								</Flex>
-							</Card>
-						))}
-					</Flex>
+					<NotificationList
+						items={items}
+						sourceNames={sourceNames}
+						host={host}
+						text={text}
+						close={closePopover}
+						exitingDelays={exitingDelays}
+						onDismiss={handleDismiss}
+						onExitDone={handleExitDone}
+					/>
 				</Flex>
 			</Popover.Content>
 		</Popover.Root>

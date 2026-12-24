@@ -11,9 +11,11 @@ describe("notification center", () => {
 		model.setMode("center");
 		expect(model.getSnapshot().previewIds).toEqual([]);
 		model.receive({ ...notice, key: "task", progress: 0 });
+		expect(model.getSnapshot().items[0].level).toBe("info");
 		model.receive({ ...notice, key: "task", progress: 1 });
 		model.receive(notice);
 		const [latest, task] = model.getSnapshot().items;
+		expect(task.level).toBe("success");
 		expect(model.getSnapshot().previewIds).toEqual([task.id, latest.id]);
 		model.finishPreview(task.id);
 		expect(model.getSnapshot().previewIds).toEqual([latest.id]);

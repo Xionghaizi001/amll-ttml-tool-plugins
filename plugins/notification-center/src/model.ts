@@ -46,7 +46,11 @@ export function createNotificationModel(initialMode: unknown, mutedSources: unkn
 		},
 		receive: ({ source = "$app", ...fields }: TrustedJsNotificationV0) => {
 			if (snapshot.mutedSources.includes(source)) return true;
-			const notice = { ...fields, source };
+			const notice = {
+				...fields,
+				level: fields.progress !== undefined && fields.progress >= 1 ? "success" as const : fields.level,
+				source,
+			};
 			const existing = notice.key === undefined
 				? undefined
 				: snapshot.items.find((item) => item.key === notice.key);
