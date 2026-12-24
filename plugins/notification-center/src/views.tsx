@@ -555,7 +555,7 @@ export function NotificationCenter({
 				/>
 			)}
 			<Popover.Trigger>
-				<Button size="1" variant="soft">
+				<Button variant="soft">
 					<Bell />
 					{text.title}
 					{unread > 0 && <Badge size="1">{unread}</Badge>}
