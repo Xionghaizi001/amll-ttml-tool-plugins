@@ -50,7 +50,7 @@ const api = (request: HttpRequestV0) => {
 const setup = (options: Partial<ConstructorParameters<typeof MockTrustedJsHost>[0]> = {}) => {
 	const host = new MockTrustedJsHost({
 		pluginId: ID,
-		capabilities: ["ui.notify", "ui.form", "network.http", "storage.kv"],
+		capabilities: ["ui.notify", "network.http", "storage.kv"],
 		strings,
 		onRequest: api,
 		onDownload: () => ({
@@ -103,34 +103,58 @@ describe("NetEase Cloud Music plugin", () => {
 		]);
 	});
 
-	it("loads audio for the chosen ncmMusicId", async () => {
-		const { host } = setup({
-			document: {
-				revision: 0,
-				lines: [],
-				metadata: [{ key: "ncmMusicId", values: ["111", "222", "bad"] }],
-			},
-			onShowForm: () => ({ submitted: true, values: { id: "222" } }),
+	const source = { kind: "platform-track", platformId: "com.netease.music", trackId: "00222" } as const;
+
+	it("provides audio without a duplicate command, menu or implicit load", async () => {
+		const { host } = setup();
+		expect(host.getMenus("menu.file")).toEqual([]);
+		expect(host.getCommandIds()).not.toContain("provider.NeteaseCloudMusic.loadAudio");
+		const result = await host.audio.fetch({ source, quality: "高质量" });
+		expect(result).toMatchObject({
+			ok: true, source, providerId: "provider.NeteaseCloudMusic.audio",
+			file: { name: "X, Y - Song.flac", type: "audio/flac" },
 		});
-		await host.commands.execute(`${ID}.loadAudio`);
+		expect(host.loadedAudio).toEqual([]);
+		expect(host.requests.at(-1)?.url).toBe("https://m7.music.126.net/a.flac");
+		expect(host.requests.some((r) => r.url.includes("id=00222&level=exhigh"))).toBe(true);
+		if (!result.ok) throw new Error(result.error.message);
+		await host.audio.load(result.file);
 		expect(host.loadedAudio).toEqual([
 			{ name: "X, Y - Song.flac", type: "audio/flac", byteLength: 3 },
 		]);
-		expect(host.requests.at(-1)?.url).toBe("https://m7.music.126.net/a.flac");
-		expect(host.requests.some((r) => r.url.includes("id=222"))).toBe(true);
-		expect(host.notifications.at(-1)?.level).toBe("success");
 	});
 
-	it("warns without an ID and reports API failures", async () => {
+	it("resolves song links and rejects invalid IDs before network access", async () => {
+		const { host } = setup();
+		expect(await host.audio.fetch({ source: { ...source, trackId: "bad" } }))
+			.toMatchObject({ ok: false, error: { category: "unsupported-source" } });
+		expect(host.requests).toEqual([]);
+		const link = { kind: "link", url: "https://music.163.com/song?id=222" } as const;
+		expect(await host.audio.fetch({ source: link })).toMatchObject({ ok: true, source: link });
+		expect(host.requests.some((r) => r.url.includes("id=222&level=lossless"))).toBe(true);
+	});
+
+	it("rejects downgraded audio before download", async () => {
 		const { host } = setup({
-			onRequest: () => json({ code: 404, msg: "gone" }),
+			onRequest: () => json({ code: 200, data: [{ url: "https://m7.music.126.net/a.mp3", level: "standard" }] }),
 		});
-		await host.commands.execute(`${ID}.loadAudio`);
-		expect(host.notifications.at(-1)?.level).toBe("warning");
-		await host.commands.execute(`${ID}.loadAudio`, { id: "1" });
-		expect(host.notifications.at(-1)).toMatchObject({ level: "error" });
+		expect(await host.audio.fetch({ source, quality: "无损" }))
+			.toMatchObject({ ok: false, error: { category: "unavailable", retryable: true } });
+		expect(host.requests).toHaveLength(2);
+	});
+
+	it("stops before downloading if cancelled during lookup", async () => {
+		const controller = new AbortController();
+		const { host } = setup({
+			onRequest(request) {
+				if (request.url.includes("/song/url/v1")) controller.abort();
+				return api(request);
+			},
+		});
+		expect(await host.audio.fetch({ source, signal: controller.signal }))
+			.toMatchObject({ ok: false, error: { category: "cancelled" } });
+		expect(host.requests).toHaveLength(2);
 		expect(host.loadedAudio).toEqual([]);
-		await expect(host.commands.execute(`${ID}.loadAudio`, { id: "x" })).rejects.toThrow();
 	});
 });
 

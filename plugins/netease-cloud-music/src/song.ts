@@ -1,5 +1,11 @@
 import type { PluginMetadataEntryV0 } from "@amll-ttml-tool/plugin-api";
-import type { TrustedJsHostV0 } from "@amll-ttml-tool/plugin-sdk-js";
+import type {
+	TrustedJsAudioFetchErrorCategoryV0,
+	TrustedJsAudioFetchResultV0,
+	TrustedJsAudioProviderV0,
+	TrustedJsHostV0,
+} from "@amll-ttml-tool/plugin-sdk-js";
+import { readAccount } from "./account";
 import { requestNetease } from "./client";
 import { extractLyricCredits } from "./credits";
 
@@ -101,26 +107,80 @@ export function buildAudioFileName(
 	return `${safe}.${ext}`;
 }
 
-/** Downloads one song and hands it to the host audio engine. */
-export async function loadSongAudio(
+const levels = {
+	标准: "standard",
+	高质量: "exhigh",
+	无损: "lossless",
+	"Hi-Res": "hires",
+};
+const providerId = "provider.NeteaseCloudMusic.audio";
+
+function failure(
+	category: TrustedJsAudioFetchErrorCategoryV0,
+	message: string,
+	retryable = false,
+): Extract<TrustedJsAudioFetchResultV0, { ok: false }> {
+	return { ok: false, error: { category, message, providerId, retryable } };
+}
+
+export function createAudioProvider(host: TrustedJsHostV0): TrustedJsAudioProviderV0 {
+	const t = host.i18n.t;
+	return {
+		providerId,
+		name: t("title"),
+		supports: {
+			platformIds: ["com.netease.music"],
+			links: [{ host: "music.163.com", pathPrefix: "/song" }],
+			quality: ["标准", "高质量", "无损", "Hi-Res"],
+		},
+		async fetch({ source, quality, signal }) {
+			let id: string | null;
+			if (source.kind === "platform-track") {
+				id = source.trackId;
+			} else {
+				const url = new URL(source.url);
+				id = url.pathname === "/song" ? url.searchParams.get("id") : null;
+			}
+			if (!id || !/^\d{1,20}$/.test(id))
+				return failure("unsupported-source", "Expected a NetEase song ID");
+			if (quality === "省流") return failure("unavailable", t("audio.quality"));
+			try {
+				const account = await readAccount(host).catch(() => null);
+				signal.throwIfAborted();
+				const result = await downloadSong(host, id, account?.cookie, signal, quality && levels[quality]);
+				signal.throwIfAborted();
+				if (!result.ok) return result;
+				return { ok: true, file: result.file, providerId, source };
+			} catch {
+				if (signal.aborted) return failure("cancelled", "Audio fetch cancelled");
+				return failure("provider-error", t("audio.failed"));
+			}
+		},
+	};
+}
+
+async function downloadSong(
 	host: TrustedJsHostV0,
 	id: string,
 	cookie: string | undefined,
 	signal: AbortSignal,
-): Promise<string> {
+	level: string | undefined,
+) {
 	const t = host.i18n.t;
 	const [song, urlRes] = await Promise.all([
 		fetchSong(host, id, cookie).catch(() => null),
-		requestNetease<{ data?: { url?: unknown }[] }>(
+		requestNetease<{ data?: { url?: unknown; level?: string }[] }>(
 			host,
 			"/song/url/v1",
-			{ id, level: "lossless" },
+			{ id, level: level ?? "lossless" },
 			cookie,
 		),
 	]);
-	const raw = urlRes.data?.[0]?.url;
-	if (typeof raw !== "string" || !raw) throw new Error(t("audio.noUrl"));
 	signal.throwIfAborted();
+	const track = urlRes.data?.[0];
+	const raw = track?.url;
+	if (typeof raw !== "string" || !raw) return failure("unavailable", t("audio.noUrl"), true);
+	if (level && track?.level && track.level !== level) return failure("unavailable", t("audio.quality"), true);
 	const url = raw.replace(/^http:/, "https:");
 	const progressId = `audio-${id}`;
 	let lastPercent = -1;
@@ -137,25 +197,27 @@ export async function loadSongAudio(
 					level: "info",
 					message: t("audio.downloading"),
 					progress: received / total,
-					persistent: true,
 					clearOnComplete: true,
 				});
 			},
 		},
 	);
-	if (!download.ok) throw new Error(download.error.message);
-	if (!download.value.ok)
-		throw new Error(`HTTP ${download.value.status} ${download.value.statusText}`);
-	const contentType = download.value.headers["content-type"];
-	if (contentType?.toLowerCase().startsWith("image/"))
-		throw new Error(t("audio.noUrl"));
 	signal.throwIfAborted();
-	const name = buildAudioFileName(song, id, contentType, url);
-	const loaded = await host.audio.load({
-		name,
-		data: download.value.body,
-		...(contentType?.startsWith("audio/") ? { type: contentType } : {}),
-	});
-	if (!loaded.ok) throw new Error(loaded.error.message);
-	return name;
+	if (!download.ok) return failure("network", t("audio.failed"), true);
+	if (!download.value.ok) {
+		const { status } = download.value;
+		if (status === 429) return failure("rate-limited", "HTTP 429", true);
+		return failure("network", "HTTP " + status, status >= 500);
+	}
+	const contentType = download.value.headers["content-type"];
+	if (!download.value.body.byteLength || contentType?.toLowerCase().startsWith("image/"))
+		return failure("invalid-audio", t("audio.failed"));
+	return {
+		ok: true as const,
+		file: {
+			name: buildAudioFileName(song, id, contentType, url),
+			data: download.value.body,
+			...(contentType?.startsWith("audio/") ? { type: contentType } : {}),
+		},
+	};
 }

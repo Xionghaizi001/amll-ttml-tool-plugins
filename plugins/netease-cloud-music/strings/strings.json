@@ -4,24 +4,13 @@
     "default": "Sign in to load NetEase audio by ncmMusicId and to use your account for metadata lookups.",
     "zh-CN": "登录后可按 ncmMusicId 加载网易云音频，并在获取元数据时使用账号。"
   },
-  "command.loadAudio": { "default": "Load audio from NetEase Cloud Music", "zh-CN": "从网易云音乐加载音频" },
-  "selectId.title": { "default": "Select a NetEase song ID", "zh-CN": "选择网易云音乐 ID" },
-  "selectId.desc": {
-    "default": "Several NetEase IDs were found. Choose one to load its audio.",
-    "zh-CN": "检测到多个网易云音乐 ID，请选择一个加载音频。"
-  },
-  "selectId.label": { "default": "Song ID", "zh-CN": "歌曲 ID" },
-  "audio.noId": {
-    "default": "Add an ncmMusicId to the metadata first.",
-    "zh-CN": "请先在元数据中填写 ncmMusicId。"
-  },
   "audio.noUrl": {
     "default": "No audio URL available; the song may require VIP or a valid login.",
     "zh-CN": "找不到音频 URL，可能需要 VIP 或有效登录。"
   },
   "audio.downloading": { "default": "Downloading NetEase audio", "zh-CN": "正在下载网易云音频" },
-  "audio.loaded": { "default": "Audio loaded: {name}", "zh-CN": "已加载音频：{name}" },
-  "audio.failed": { "default": "Failed to load audio: {message}", "zh-CN": "加载音频失败：{message}" },
+  "audio.failed": { "default": "Failed to fetch NetEase audio", "zh-CN": "获取网易云音频失败" },
+  "audio.quality": { "default": "Requested audio quality is unavailable", "zh-CN": "该曲目无法提供所选音质" },
   "metadata.unavailable": {
     "default": "NetEase metadata is unavailable. Enable Metadata Editor and re-enable this plugin.",
     "zh-CN": "网易云元数据接入暂不可用，请启用 Metadata Editor 后重新启用本插件。"

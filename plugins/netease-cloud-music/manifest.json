@@ -9,7 +9,6 @@
   "entry": "index.js",
   "capabilities": [
     "ui.notify",
-    "ui.form",
     "network.http",
     "storage.kv"
   ],
@@ -20,7 +19,7 @@
   "dependencies": [
     { "id": "builtin.metadata", "version": "^1.1.0", "optional": true }
   ],
-  "description": "NetEase Cloud Music login, audio loading by ncmMusicId and a metadata provider",
+  "description": "NetEase Cloud Music login, audio and metadata providers",
   "contributes": {
     "strings": [
       "strings/strings.json"

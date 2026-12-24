@@ -40,6 +40,7 @@ export function Settings({
 	const [captcha, setCaptcha] = useState("");
 	const [cookie, setCookie] = useState("");
 	const [countdown, setCountdown] = useState(0);
+	const [sendingCaptcha, setSendingCaptcha] = useState(false);
 	const notify = (level: "success" | "warning" | "error" | "info", message: string) =>
 		!signal.aborted && host.ui.notify({ level, message });
 
@@ -76,12 +77,19 @@ export function Settings({
 		notify("success", t("login.success", { name: next.profile.nickname }));
 	};
 
-	const sendCaptcha = () =>
-		run(async () => {
+	const sendCaptcha = async () => {
+		if (sendingCaptcha) return;
+		setSendingCaptcha(true);
+		try {
 			await NeteaseAuth.sendCaptcha(host, phone.trim());
 			notify("success", t("captcha.sent"));
-			setCountdown(60);
-		}, "captcha.failed");
+			if (!signal.aborted) setCountdown(60);
+		} catch (error) {
+			notify("error", t("captcha.failed", { message: errorText(error) }));
+		} finally {
+			if (!signal.aborted) setSendingCaptcha(false);
+		}
+	};
 	const phoneLogin = () =>
 		run(
 			async () => login(await NeteaseAuth.loginByPhone(host, phone.trim(), captcha.trim())),
@@ -188,7 +196,7 @@ export function Settings({
 										<Button
 											variant="soft"
 											style={{ minWidth: 96 }}
-											disabled={locked || countdown > 0 || !phone.trim()}
+											disabled={locked || sendingCaptcha || countdown > 0 || !phone.trim()}
 											onClick={() => void sendCaptcha()}
 										>
 											{countdown > 0 ? `${countdown}s` : t("captcha.send")}
